@@ -35,6 +35,15 @@
       });
     });
 
+    /* Клики по ссылкам с data-goal (скачивание КП и т.п.) — событие в GA4 и цель в Яндекс.Метрике */
+    document.querySelectorAll('a[data-goal]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var goal = this.getAttribute('data-goal');
+        gtag('event', goal, { 'event_category': 'conversion', 'link_url': this.href });
+        if (typeof ym === 'function') { ym(110019683, 'reachGoal', goal); }
+      });
+    });
+
     /* Отслеживание отправки формы — form_submit (GA4 Key Event) */
     document.querySelectorAll('form').forEach(function(f) {
       f.addEventListener('submit', function() {

@@ -35,6 +35,15 @@
       });
     });
 
+    /* Клики по ссылкам с data-goal (скачивание КП и т.п.) — событие в GA4 и цель в Яндекс.Метрике */
+    document.querySelectorAll('a[data-goal]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var goal = this.getAttribute('data-goal');
+        gtag('event', goal, { 'event_category': 'conversion', 'link_url': this.href });
+        if (typeof ym === 'function') { ym(110019683, 'reachGoal', goal); }
+      });
+    });
+
     /* Отслеживание отправки формы — form_submit (GA4 Key Event) */
     document.querySelectorAll('form').forEach(function(f) {
       f.addEventListener('submit', function() {
@@ -207,7 +216,7 @@
 </div>
 <div class="flex shrink-0 items-center gap-2 lg:gap-3">
 <a class="min-h-11 hidden shrink-0 flex-col items-end justify-center leading-tight xl:flex" href="tel:+375255092206"><span class="whitespace-nowrap text-[13px] font-black tracking-tight text-slate-900 hover:text-[#00327d] transition-colors">+375&nbsp;25&nbsp;509&nbsp;22&nbsp;06</span><span class="hidden whitespace-nowrap text-[10px] font-bold uppercase tracking-widest text-slate-500 2xl:block">Звонок · Viber · Telegram</span></a>
-<a class="machined-gradient hidden h-11 shrink-0 items-center justify-center whitespace-nowrap px-4 text-center text-[10px] font-black uppercase tracking-[0.12em] text-white shadow-lg transition-all hover:shadow-[#00327d]/20 touch-manipulation xl:inline-flex 2xl:px-6 2xl:tracking-[0.2em]" href="#contacts">Рассчитать окупаемость</a>
+<a class="machined-gradient hidden h-11 shrink-0 items-center justify-center whitespace-nowrap px-4 text-center text-[10px] font-black uppercase tracking-[0.12em] text-white shadow-lg transition-all hover:shadow-[#00327d]/20 touch-manipulation xl:inline-flex 2xl:px-6 2xl:tracking-[0.2em]" href="#contacts">Получить КП</a>
 <button type="button" id="mobile-nav-open" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded border border-slate-200 bg-white text-slate-800 transition-colors hover:bg-slate-50 xl:hidden touch-manipulation" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Открыть меню">
 <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
 </button>

@@ -35,6 +35,15 @@
       });
     });
 
+    /* Клики по ссылкам с data-goal (скачивание КП и т.п.) — событие в GA4 и цель в Яндекс.Метрике */
+    document.querySelectorAll('a[data-goal]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var goal = this.getAttribute('data-goal');
+        gtag('event', goal, { 'event_category': 'conversion', 'link_url': this.href });
+        if (typeof ym === 'function') { ym(110019683, 'reachGoal', goal); }
+      });
+    });
+
     /* Отслеживание отправки формы — form_submit (GA4 Key Event) */
     document.querySelectorAll('form').forEach(function(f) {
       f.addEventListener('submit', function() {
@@ -48,7 +57,7 @@
 </script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<link rel="preload" as="image" href="/assets/images/products/photoseparator/hero-apple-detection.webp" fetchpriority="high"/>
+<link rel="preload" as="image" href="/assets/images/vision/hero-camera-conveyor.webp" fetchpriority="high"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
@@ -213,7 +222,7 @@
 </div>
 <div class="flex shrink-0 items-center gap-2 lg:gap-3">
 <a class="min-h-11 hidden shrink-0 flex-col items-end justify-center leading-tight xl:flex" href="tel:+375255092206"><span class="whitespace-nowrap text-[13px] font-black tracking-tight text-slate-900 hover:text-[#00327d] transition-colors">+375&nbsp;25&nbsp;509&nbsp;22&nbsp;06</span><span class="hidden whitespace-nowrap text-[10px] font-bold uppercase tracking-widest text-slate-500 2xl:block">Звонок · Viber · Telegram</span></a>
-<a class="machined-gradient hidden h-11 shrink-0 items-center justify-center whitespace-nowrap px-4 text-center text-[10px] font-black uppercase tracking-[0.12em] text-white shadow-lg transition-all hover:shadow-[#00327d]/20 touch-manipulation xl:inline-flex 2xl:px-6 2xl:tracking-[0.2em]" href="/kontakty/#contacts">Рассчитать окупаемость</a>
+<a class="machined-gradient hidden h-11 shrink-0 items-center justify-center whitespace-nowrap px-4 text-center text-[10px] font-black uppercase tracking-[0.12em] text-white shadow-lg transition-all hover:shadow-[#00327d]/20 touch-manipulation xl:inline-flex 2xl:px-6 2xl:tracking-[0.2em]" href="/kontakty/#contacts">Получить КП</a>
 <button type="button" id="mobile-nav-open" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded border border-slate-200 bg-white text-slate-800 transition-colors hover:bg-slate-50 xl:hidden touch-manipulation" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Открыть меню">
 <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
 </button>
@@ -266,32 +275,25 @@
 
 <section class="relative min-h-[88vh] flex flex-col justify-center overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16">
 <div class="absolute inset-0 z-0">
-<img alt="Распознавание продукции системой машинного зрения: детекции на конвейере" class="w-full h-full object-cover object-center" src="/assets/images/products/photoseparator/hero-apple-detection.webp" width="2000" height="1125" fetchpriority="high" decoding="async"/>
+<img alt="Промышленная камера машинного зрения с подсветкой над конвейером контролирует продукцию" class="w-full h-full object-cover object-center" src="/assets/images/vision/hero-camera-conveyor.webp" width="1280" height="720" fetchpriority="high" decoding="async"/>
 <div class="absolute inset-0 hero-overlay"></div>
 <div class="absolute inset-0 blueprint-grid opacity-30"></div>
 </div>
-<div class="relative z-10 container mx-auto px-4 sm:px-6 max-w-4xl">
-<p class="text-[10px] font-black uppercase tracking-[0.35em] text-primary-fixed mb-5">Машинное зрение · контроль качества и учёт на линии</p>
+<div class="relative z-10 container mx-auto px-4 sm:px-6 max-w-7xl 2xl:max-w-[86rem]">
 <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-[1.08] mb-6">Система машинного зрения под&nbsp;ключ — по&nbsp;цене одной камеры</h1>
 <p class="text-lg md:text-xl text-white/85 max-w-2xl mb-8 border-l-2 border-primary-fixed pl-6 font-light leading-relaxed">
 До&nbsp;15&nbsp;000&nbsp;BYN для&nbsp;Беларуси и&nbsp;до&nbsp;420&nbsp;000&nbsp;₽ для&nbsp;России — за&nbsp;установку под&nbsp;ключ: камеры, подсветка, вычислитель, ПО, монтаж и&nbsp;настройка. Прототип собираем на&nbsp;вашей линии за&nbsp;свой счёт — <strong class="text-white font-semibold">платите только по&nbsp;факту приёмки</strong>.
 </p>
-<div class="flex flex-wrap gap-x-8 gap-y-3 mb-10 text-white/90 text-sm">
-<div><span class="block text-2xl font-headline font-bold text-white">0 BYN</span><span class="text-[11px] uppercase tracking-widest text-white/60">до подписания акта приёмки</span></div>
-<div><span class="block text-2xl font-headline font-bold text-white">до 15 000 BYN</span><span class="text-[11px] uppercase tracking-widest text-white/60">под ключ · Беларусь</span></div>
-<div><span class="block text-2xl font-headline font-bold text-white">до 420 000 ₽</span><span class="text-[11px] uppercase tracking-widest text-white/60">под ключ · Россия</span></div>
-<div><span class="block text-2xl font-headline font-bold text-white">до 10.12.2026</span><span class="text-[11px] uppercase tracking-widest text-white/60">приём заявок на условиях акции</span></div>
-</div>
 <div class="flex flex-col sm:flex-row flex-wrap gap-4 items-stretch sm:items-center">
-<a class="machined-gradient text-on-primary px-8 py-4 font-black text-xs uppercase tracking-[0.25em] shadow-xl hover:scale-[1.02] transition-transform inline-block text-center w-full sm:w-auto" href="#contacts">Получить оценку за 2 дня</a>
-<a class="inline-flex items-center justify-center gap-2 border border-white/30 text-white px-6 py-4 text-xs font-bold uppercase tracking-widest hover:bg-white/10 transition-colors w-full sm:w-auto" href="#how">Как это работает</a>
+<a class="machined-gradient text-on-primary px-8 py-4 font-black text-xs uppercase tracking-[0.25em] shadow-xl hover:scale-[1.02] transition-transform inline-flex items-center justify-center gap-2 text-center w-full sm:w-auto" href="/assets/docs/kp-mashinnoe-zrenie.pdf" target="_blank" rel="noopener" data-goal="kp_download"><span class="material-symbols-outlined text-base" aria-hidden="true">download</span>Скачать КП (PDF)</a>
+<a class="inline-flex items-center justify-center gap-2 border border-white/30 text-white px-6 py-4 text-xs font-bold uppercase tracking-widest hover:bg-white/10 transition-colors w-full sm:w-auto" href="#contacts">Заказать</a>
 </div>
 <p class="mt-8 text-sm text-white/70 max-w-2xl leading-relaxed">Системы с участием нашей команды работают более чем в 1&nbsp;400 ресторанах McDonald's; сейчас делаем контроль дефектов для группы «Гродно Азот».</p>
 </div>
 </section>
 
 <section class="py-16 md:py-24 bg-white border-y border-outline-variant/30">
-<div class="container mx-auto px-4 sm:px-6 max-w-6xl">
+<div class="container mx-auto px-4 sm:px-6 max-w-7xl 2xl:max-w-[86rem]">
 <p class="text-[10px] font-black uppercase tracking-[0.35em] text-primary mb-4">Задачи</p>
 <h2 class="text-3xl md:text-4xl font-bold mb-6">Что система делает на линии</h2>
 <p class="text-on-surface-variant max-w-3xl mb-10 leading-relaxed">Камера ставится над действующей линией и смотрит на каждую единицу продукции одинаково внимательно всю смену — на скорости, на которой человек уже не успевает.</p>
@@ -344,7 +346,7 @@
 </section>
 
 <section class="py-16 md:py-24 bg-surface-container-low border-y border-outline-variant/30" id="how">
-<div class="container mx-auto px-4 sm:px-6 max-w-6xl">
+<div class="container mx-auto px-4 sm:px-6 max-w-7xl 2xl:max-w-[86rem]">
 <p class="text-[10px] font-black uppercase tracking-[0.35em] text-primary mb-4">Устройство</p>
 <h2 class="text-3xl md:text-4xl font-bold mb-6">Как устроена система</h2>
 <p class="text-on-surface-variant max-w-3xl mb-8 leading-relaxed">Архитектура стандартная и ставится без переделки линии: камеры с подсветкой над потоком, вычислитель с нейросетью и три выхода — на экран мастера, на оборудование и в учётные системы.</p>
@@ -506,7 +508,7 @@
 </section>
 
 <section class="py-16 md:py-24 bg-white border-y border-outline-variant/30">
-<div class="container mx-auto px-4 sm:px-6 max-w-6xl">
+<div class="container mx-auto px-4 sm:px-6 max-w-7xl 2xl:max-w-[86rem]">
 <p class="text-[10px] font-black uppercase tracking-[0.35em] text-primary mb-4">Живые системы</p>
 <h2 class="text-3xl md:text-4xl font-bold mb-6">Как это выглядит у заказчика</h2>
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
@@ -539,7 +541,7 @@
 </section>
 
 <section class="py-16 md:py-24 bg-surface-container-low border-y border-outline-variant/30">
-<div class="container mx-auto px-4 sm:px-6 max-w-6xl">
+<div class="container mx-auto px-4 sm:px-6 max-w-7xl 2xl:max-w-[86rem]">
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 <div>
 <p class="text-[10px] font-black uppercase tracking-[0.35em] text-primary mb-4">Почему «по цене камеры»</p>
@@ -547,7 +549,7 @@
 <p class="text-on-surface-variant leading-relaxed mb-6">Фирменная смарт-камера (Cognex, Keyence, Hikrobot) в предложениях поставщиков стоит порядка 9–15&nbsp;тыс.&nbsp;BYN (250–420&nbsp;тыс.&nbsp;₽) — без объектива, подсветки и внедрения. Мы собираем систему на камерах-аналогах с теми же характеристиками, а программную часть делаем сами — поэтому за те же деньги вы получаете работающий на линии контроль, а не коробку с камерой.</p>
 <p class="text-xs text-on-surface-variant/85 italic">Точная стоимость — после обследования задачи; цифры на странице — рамка предложения, а не публичная оферта. Оплата по договору в BYN или RUB.</p>
 <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
-<a class="machined-gradient text-on-primary px-8 py-4 font-black text-xs uppercase tracking-[0.25em] shadow-lg inline-block text-center" href="#contacts">Получить оценку за 2 дня</a>
+<a class="machined-gradient text-on-primary px-8 py-4 font-black text-xs uppercase tracking-[0.25em] shadow-lg inline-flex items-center justify-center gap-2 text-center" href="/assets/docs/kp-mashinnoe-zrenie.pdf" target="_blank" rel="noopener" data-goal="kp_download"><span class="material-symbols-outlined text-base" aria-hidden="true">download</span>Скачать КП (PDF)</a>
 <span class="text-sm text-on-surface-variant">Бесплатно и ни к чему не обязывает.</span>
 </div>
 </div>
@@ -574,7 +576,7 @@
 </section>
 
 <section class="py-16 md:py-24 bg-white border-y border-outline-variant/30">
-<div class="container mx-auto px-4 sm:px-6 max-w-6xl">
+<div class="container mx-auto px-4 sm:px-6 max-w-7xl 2xl:max-w-[86rem]">
 <p class="text-[10px] font-black uppercase tracking-[0.35em] text-primary mb-4">Экономика</p>
 <h2 class="text-3xl md:text-4xl font-bold mb-6">Что это меняет в деньгах</h2>
 <p class="text-on-surface-variant max-w-3xl mb-10 leading-relaxed">Три примера из наших проектов — без имён заказчиков и с указанием, откуда цифра.</p>
@@ -599,7 +601,7 @@
 </section>
 
 <section class="py-16 md:py-24 bg-surface-container-low">
-<div class="container mx-auto px-4 sm:px-6 max-w-6xl">
+<div class="container mx-auto px-4 sm:px-6 max-w-7xl 2xl:max-w-[86rem]">
 <p class="text-[10px] font-black uppercase tracking-[0.35em] text-primary mb-4">Порядок работы</p>
 <h2 class="text-3xl md:text-4xl font-bold mb-12">Четыре шага до работающей системы</h2>
 <div class="relative">
@@ -633,7 +635,7 @@
 
 <section class="py-16 md:py-24 bg-slate-900 text-white relative overflow-hidden">
 <div class="absolute inset-0 blueprint-grid opacity-10"></div>
-<div class="container mx-auto px-4 sm:px-6 max-w-6xl relative z-10">
+<div class="container mx-auto px-4 sm:px-6 max-w-7xl 2xl:max-w-[86rem] relative z-10">
 <p class="text-[10px] font-black uppercase tracking-[0.35em] text-primary-fixed mb-4">Акция · заявки до 10 декабря 2026</p>
 <h2 class="text-3xl md:text-4xl font-bold mb-10">Суть акции — оплата по факту приёмки</h2>
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
@@ -655,7 +657,7 @@
 </section>
 
 <section class="py-16 md:py-24 bg-white border-y border-outline-variant/30">
-<div class="container mx-auto px-4 sm:px-6 max-w-6xl">
+<div class="container mx-auto px-4 sm:px-6 max-w-7xl 2xl:max-w-[86rem]">
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
 <div>
 <h2 class="text-2xl md:text-3xl font-bold mb-6">Что мы честно не берём</h2>
@@ -682,7 +684,7 @@
 </section>
 
 <section class="border-y border-outline-variant/30 bg-surface-container-low py-12 md:py-16">
-<div class="container mx-auto max-w-6xl px-4 sm:px-6">
+<div class="container mx-auto max-w-7xl 2xl:max-w-[86rem] px-4 sm:px-6">
 <p class="mb-6 text-[10px] font-black uppercase tracking-[0.25em] text-primary">Кейсы по теме</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 <a class="group border border-outline-variant/50 bg-white cyber-border p-6 transition-colors hover:border-primary" href="/keysy/opticheskaya-sortirovka/">
@@ -728,7 +730,7 @@
 
 <section class="pt-16 pb-28 md:pt-24 md:pb-32 lg:py-28 bg-slate-900 text-white relative overflow-hidden" id="contacts">
 <div class="absolute inset-0 blueprint-grid opacity-5"></div>
-<div class="container mx-auto px-4 sm:px-6 relative z-10 max-w-6xl">
+<div class="container mx-auto px-4 sm:px-6 relative z-10 max-w-7xl 2xl:max-w-[86rem]">
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
 <div>
 <h2 class="text-3xl md:text-4xl font-bold mb-6 uppercase tracking-tighter">Получить оценку за 2 дня</h2>
@@ -756,6 +758,10 @@
 <div>
 <label class="text-[10px] uppercase tracking-widest font-black text-outline mb-2 block" for="vision-phone">Телефон</label>
 <input class="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary py-2.5 sm:py-3 px-1 outline-none text-base sm:text-lg min-h-[44px] sm:min-h-0 placeholder:text-outline-variant" id="vision-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Телефон с кодом страны"/>
+</div>
+<div>
+<label class="text-[10px] uppercase tracking-widest font-black text-outline mb-2 block" for="vision-email">Email</label>
+<input class="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary py-2.5 sm:py-3 px-1 outline-none text-base sm:text-lg min-h-[44px] sm:min-h-0 placeholder:text-outline-variant" id="vision-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@company.by"/>
 </div>
 <div>
 <label class="text-[10px] uppercase tracking-widest font-black text-outline mb-2 block" for="vision-company">Компания</label>
