@@ -591,12 +591,12 @@ def build_page_vars(src_name: str) -> dict[str, str]:
     if src_name == "index.src.html":
         header_brand_html = (
             f'<span class="{brand_cls_static}">'
-            f'<span class="xl:hidden 2xl:inline">ООО </span>«Промышленные роботы»</span>'
+            f'<span class="hidden 2xl:inline">ООО </span>«Промышленные роботы»</span>'
         )
     else:
         header_brand_html = (
             f'<a class="{brand_cls_link}" href="{html.escape(home_path, quote=True)}">'
-            f'<span class="xl:hidden 2xl:inline">ООО </span>«Промышленные роботы»</a>'
+            f'<span class="hidden 2xl:inline">ООО </span>«Промышленные роботы»</a>'
         )
 
     return {
@@ -634,6 +634,7 @@ def build_page_vars(src_name: str) -> dict[str, str]:
         "PRIVACY_PAGE_HREF": po("politika-konfidencialnosti"),
         "CTA_CONTACTS_HREF": cta_contacts,
         "PHONE_TEL_HREF": "tel:+375255092206",
+        "TELEGRAM_HREF": "https://t.me/+375255092206",
         "EMAIL_ADDRESS": "info@promroboty.by",
         "EMAIL_MAILTO_HREF": "mailto:info@promroboty.by",
     }
