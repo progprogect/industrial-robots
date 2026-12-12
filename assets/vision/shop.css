@@ -343,7 +343,71 @@
 .vision .choice summary{min-height:44px}
 .vision #compare{scroll-margin-top:96px}
 .vision .module-example img{max-height:340px;object-fit:contain;background:#eef3f8}
+.vision section.proof,.vision section.demo,.vision section.faq,.vision section.facts,.vision section.bundle{margin-block:clamp(36px,5vw,68px);padding-block:0}
+.vision section.proof>h2,.vision section.demo>h2,.vision section.faq>h2,.vision section.facts>h2,.vision section.bundle>h2,.vision #tasks{margin:0 0 16px;line-height:1.16;font-size:clamp(25px,3vw,36px);text-wrap:balance}
+.vision section.proof>h2::before,.vision section.demo>h2::before,.vision section.faq>h2::before,.vision section.facts>h2::before,.vision section.bundle>h2::before,.vision #tasks::before{content:"";display:block;width:44px;height:4px;background:#0047ab;margin-bottom:16px}
+.vision #tasks{margin-top:42px}
+.vision .proof p,.vision .demo p,.vision .bundle p,.vision .faq details,.vision .pack-example p{line-height:1.58}
+.vision .proof p,.vision .demo p,.vision .bundle p{margin-block:10px 18px}
+.vision .proof details,.vision .faq details{background:white;border:1px solid #d6e0ef;border-radius:10px;margin:10px 0;padding-inline:16px}
+.vision .proof summary,.vision .faq summary{line-height:1.4;color:#00327d;cursor:pointer}
+.vision .proof details[open],.vision .faq details[open]{border-color:#9bb4dc;padding-bottom:16px}
+.vision .proof .pack-example .pack-caption{margin:8px 0 0}
+.vision .proof .module-example{margin-top:38px}
+.vision .demo .scene{margin:16px 0;background:white;border-radius:14px;padding:18px;border:1px solid #d6e0ef}
+.vision .demo .scene h3,.vision .demo .sample-heading{font-size:clamp(20px,2vw,24px);line-height:1.25;font-weight:700}
+.vision .demo .sample-heading{margin-top:34px}
+.vision .demo .scene p,.vision .demo .defect-grid p{margin:8px 0 0}
+.vision .defect-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 24px}
+.vision .defect-grid>div{background:white;padding:16px;border:1px solid #d6e0ef;border-radius:14px}
+.vision .defect-grid svg{display:block;width:100%;background:#eff5fc;border-radius:8px}
+.vision .defect-grid h4{font-size:19px;font-weight:700;margin:16px 0 0;line-height:1.25}
+.vision .defect-grid p{font-size:16px}
+.vision dialog#quiz{position:fixed;inset:0;width:min(720px,94vw);margin:auto;height:fit-content;max-height:90dvh;overflow:auto;overscroll-behavior:contain;border:0;border-radius:18px;box-shadow:0 20px 90px #02142c55;padding:0 26px;background:white;color:#142942;text-align:left}
+.vision dialog#quiz[open]{display:block}
+.vision dialog#quiz:not([open]){display:none}
+.vision dialog#quiz::backdrop{background:#07192dbc}
+.vision html:has(#quiz[open]){overflow:hidden}
+.vision #quiz .quiz-head,.vision #quiz .quiz-actions{position:sticky;z-index:2;display:flex;align-items:center;justify-content:space-between;background:white;gap:12px;padding:8px 0}
+.vision #quiz .quiz-head{top:0;color:#00327d;font-weight:700}
+.vision #quiz .quiz-actions{bottom:0;border-top:1px solid #d6e0ef;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.vision #quiz .dismiss,.vision #quiz #prev{background:#eef4fc;color:#00327d;min-height:44px;padding:10px 14px;width:auto;letter-spacing:0;font-size:15px;text-transform:none}
+.vision #quiz #next{flex:1;letter-spacing:0;text-transform:none;font-size:16px;line-height:1.2;padding:14px 10px;width:auto}
+.vision #quiz progress{display:block;height:7px}
+.vision #quiz fieldset{margin:22px 0 12px}
+.vision #quiz legend{font-size:clamp(22px,3vw,28px);line-height:1.2;margin-bottom:12px}
+.vision #quiz .hint{font-size:15px;color:#425875;line-height:1.45;margin:0 0 14px}
+.vision #quiz .answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 18px;align-content:start}
+.vision #quiz .answers b{grid-column:1/-1;color:#182f4b;font-size:16px}
+.vision #quiz .answers label{display:flex;align-items:center;border:1px solid #b9c9de;background:white;padding:12px;gap:10px;min-height:52px;border-radius:10px;cursor:pointer;font-size:16px;font-weight:500;line-height:1.32;margin:0}
+.vision #quiz .answers label:hover{border-color:#003d96}
+.vision #quiz .answers label:has(:checked){background:#eaf2ff;color:#00327d;border-color:#0047ab;box-shadow:inset 0 0 0 1px #0047ab}
+.vision #quiz .answers input[type=radio]{appearance:auto;flex:none;width:19px;height:19px;min-height:0;margin:0;padding:0;accent-color:#003d96}
+.vision #quiz fieldset:last-of-type .row{display:block}
+.vision #quiz #result{padding:10px 0 24px}
+.vision #quiz #result li{line-height:1.5}
+.vision #quiz [hidden]{display:none!important}
+@media (max-width:760px){.vision .defect-grid{grid-template-columns:1fr}
+.vision .demo .scene{padding:14px}
+.vision .proof details,.vision .faq details{padding-inline:13px}
+}
+@media (max-width:580px){.vision dialog#quiz{width:100%;height:100dvh;max-height:100dvh;max-width:none;border-radius:0;padding:env(safe-area-inset-top) 16px 0}
+.vision #quiz .answers{grid-template-columns:1fr;gap:8px}
+.vision #quiz .answers label{min-height:48px;padding:10px 12px}
+.vision #quiz fieldset{margin-top:16px}
+}
+@media  print{.vision dialog#quiz[open]{position:static;height:auto;max-height:none;overflow:visible;box-shadow:none}
+.vision #quiz .quiz-head{display:none}
+}
+.vision #examples{scroll-margin-top:110px}
+.vision #quiz progress{appearance:none;border:0;border-radius:6px;overflow:hidden;background:#dce7f7}
+.vision #quiz progress::-webkit-progress-bar{background:#dce7f7}
+.vision #quiz progress::-webkit-progress-value{background:#0047ab}
+.vision #quiz progress::-moz-progress-bar{background:#0047ab}
+.vision #quiz legend:focus,.vision #quiz h2:focus{outline:none}
+.vision #quiz .answers label:has(input:focus-visible){outline:3px solid #b85300;outline-offset:2px}
 
+html:has(.vision #quiz[open]){overflow:hidden}
 body:has(.vision)>a.fixed{display:none!important}
 .vision .item h1{margin-top:0}
 .vision .hero .fine{font-size:14px}

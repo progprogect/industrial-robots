@@ -115,7 +115,7 @@
 <p>Подберём камеру, объектив и подсветку. Если нужна готовая система, установим её на линии. Работы можно оплатить после приёмки.</p>
 <a class="btn" href="#quiz">Подобрать камеру →</a>
 <a class="second" href="#request" data-intent="sku">Запросить КП по артикулу</a>
-<div class="fine">Подбор без телефона. <a href="#tasks">Сразу к моделям и ценам ↓</a></div></div>
+<div class="fine">Подбор без телефона. <a href="#tasks">Все модели и цены ↓</a></div></div>
 <a class="focus-card" href="{{VISION_PRODUCT_HREF}}inspection/#bundle">
 <div class="sample-lead"><div class="scope"><img src="{{SITE_ROOT_PREFIX}}/assets/vision/inspection.png" alt="Цветная камера MindVision GE502C" width="783" height="385" fetchpriority="high"></div>
 <div><small>Проверка сборки</small><strong>MindVision GE502C</strong><span>5 Мп · 24 кадра/с · GigE</span></div></div>
@@ -125,31 +125,56 @@
 <span class="sample-link">Изменить состав комплекта <span aria-hidden="true">→</span></span>
 </a></article>
 <div class="shipping">Доставка по Беларуси и России от трёх недель. Уточним срок по городу, количеству и наличию на складе.</div>
-<div class="jump"><a href="#compare">Hikrobot или MindVision?</a><a href="#integration">Пример внедрения за 15 000 BYN</a><a href="#request" data-intent="check">Проверить мой комплект</a></div>
+<div class="jump"><a href="#compare">Hikrobot или MindVision?</a><a href="#examples">Примеры дефектов</a><a href="#integration">Пример внедрения за 15 000 BYN</a><a href="#request" data-intent="check">Проверить мой комплект</a></div>
 
-<section id="quiz" data-ym-block><a class="close" href="#top">Закрыть ×</a>
-<small>ПОДБОР КОМПЛЕКТА　 /　 <span id="step"></span></small>
-<h2>Что понадобится на вашей линии?</h2>
-<p>Выберите задачу. Остальные поля можно пропустить. Если нужна только оценка проекта, <a class="underline" href="#request" data-intent="system">опишите задачу инженеру</a>.</p>
-<progress max="4" value="1"></progress>
+<dialog id="quiz" data-ym-block aria-label="Подбор комплекта">
+<div class="quiz-head"><span id="step" aria-live="polite"></span><button type="button" class="dismiss">Закрыть ×</button></div>
+<progress aria-label="Прогресс подбора" max="4" value="1"></progress>
 <form id="wizard" method="dialog">
-<fieldset><legend>Что нужно сделать?</legend>
-<label>Задача<select name="task" required><option value="">Выберите задачу</option><option value="inspection">Найти дефект или проверить сборку</option><option value="codes">Считать Data Matrix или QR</option><option value="motion">Найти деталь на ленте для робота</option><option value="speed">Снять быстрый процесс по кадрам</option><option value="edge">Запустить своё ПО внутри камеры</option><option value="other">Другая задача или пока не знаю</option></select></label>
-<label>Что важно увидеть? <textarea name="detail" rows="2" placeholder="Например, царапину на блестящем металле"></textarea></label></fieldset>
+<fieldset><legend>Что нужно сделать?</legend><p class="hint">Выберите одну задачу. На следующих шагах можно пропустить неизвестные параметры.</p>
+<div class="answers ans-task" role="radiogroup" aria-label="Задача"><label><input type="radio" name="task" value="inspection" required><span>Найти дефект или проверить сборку</span></label>
+<label><input type="radio" name="task" value="codes" required><span>Считать Data Matrix или QR</span></label>
+<label><input type="radio" name="task" value="motion" required><span>Найти деталь на ленте для робота</span></label>
+<label><input type="radio" name="task" value="speed" required><span>Снять быстрый процесс по кадрам</span></label>
+<label><input type="radio" name="task" value="edge" required><span>Запустить своё ПО внутри камеры</span></label>
+<label><input type="radio" name="task" value="other" required><span>Другая задача или пока не знаю</span></label>
+</div>
+<label>Что важно увидеть? (необязательно) <textarea name="detail" rows="2" placeholder="Например, царапину на блестящем металле"></textarea></label></fieldset>
 <fieldset hidden><legend>Как движется объект?</legend>
-<label>Во время съёмки<select name="move"><option value="">Пока не знаю</option><option value="still">Стоит или останавливается</option><option value="belt">Движется непрерывно</option></select></label>
+<div class="answers ans-move" role="radiogroup" aria-label="Во время съёмки"><label><input type="radio" name="move" value="" checked><span>Пока не знаю</span></label>
+<label><input type="radio" name="move" value="still"><span>Стоит или останавливается</span></label>
+<label><input type="radio" name="move" value="belt"><span>Движется непрерывно</span></label>
+</div>
 <div class="row"><label>Скорость, м/с<input name="speed" type="number" step="any" min="0" inputmode="decimal" placeholder="Если известна"></label><label>Нужно кадров/с<input name="fps" type="number" min="1" inputmode="numeric" placeholder="Если известно"></label></div></fieldset>
 <fieldset hidden><legend>Какая зона должна попасть в кадр?</legend>
 <div class="row"><label>Ширина зоны, мм<input name="width" type="number" min="1" inputmode="numeric" placeholder="Например, 300"></label><label>От объектива до детали, мм<input name="dist" type="number" min="1" inputmode="numeric" placeholder="Например, 600"></label></div>
-<label>Поверхность или признак<select name="surface"><option value="">Нужно уточнить</option><option value="matte">Матовая поверхность</option><option value="gloss">Блики, металл, плёнка</option><option value="shape">Контур или отверстие</option><option value="color">Важен цвет</option></select></label></fieldset>
-<fieldset hidden><legend>Что уже есть на месте?</legend>
-<div class="row"><label>Освещение<select name="light"><option value="">Только цеховой свет / не знаю</option><option value="yes">Есть машинная подсветка</option></select></label>
-<label>Оптика<select name="lens"><option value="">Нужен объектив / не знаю</option><option value="yes">Есть объектив</option></select></label>
-<label>Крепление<select name="mount"><option value="">Пока не знаю</option><option value="have">Есть стойка или кронштейн</option><option value="stock">Нужен готовый кронштейн</option><option value="custom">Нужен нестандартный узел</option><option value="frame">Нужна рама над линией</option><option value="housing">Нужен защитный корпус</option></select></label>
+<div class="answers ans-surface" role="radiogroup" aria-label="Поверхность или признак"><b>Поверхность или признак</b><label><input type="radio" name="surface" value="" checked><span>Нужно уточнить</span></label>
+<label><input type="radio" name="surface" value="matte"><span>Матовая поверхность</span></label>
+<label><input type="radio" name="surface" value="gloss"><span>Блики, металл, плёнка</span></label>
+<label><input type="radio" name="surface" value="shape"><span>Контур или отверстие</span></label>
+<label><input type="radio" name="surface" value="color"><span>Важен цвет</span></label>
+</div></fieldset>
+<fieldset hidden><legend>Что уже есть на месте?</legend><p class="hint">Отметьте, что у вас есть. Остальное предложим в составе комплекта.</p>
+<div class="row"><div class="answers ans-light" role="radiogroup" aria-label="Освещение"><b>Освещение</b><label><input type="radio" name="light" value="" checked><span>Только цеховой свет / не знаю</span></label>
+<label><input type="radio" name="light" value="yes"><span>Есть машинная подсветка</span></label>
+</div>
+<div class="answers ans-lens" role="radiogroup" aria-label="Оптика"><b>Оптика</b><label><input type="radio" name="lens" value="" checked><span>Нужен объектив / не знаю</span></label>
+<label><input type="radio" name="lens" value="yes"><span>Есть объектив</span></label>
+</div>
+<div class="answers ans-mount" role="radiogroup" aria-label="Крепление"><b>Крепление</b><label><input type="radio" name="mount" value="" checked><span>Пока не знаю</span></label>
+<label><input type="radio" name="mount" value="have"><span>Есть стойка или кронштейн</span></label>
+<label><input type="radio" name="mount" value="stock"><span>Нужен готовый кронштейн</span></label>
+<label><input type="radio" name="mount" value="custom"><span>Нужен нестандартный узел</span></label>
+<label><input type="radio" name="mount" value="frame"><span>Нужна рама над линией</span></label>
+<label><input type="radio" name="mount" value="housing"><span>Нужен защитный корпус</span></label>
+</div>
 <label>Место установки<input name="site" placeholder="Например, вибрация, пыль, мойка"></label>
-<label>Обработка<select name="pc"><option value="">Нет компьютера / не знаю</option><option value="yes">Компьютер уже есть</option><option value="edge">Только внутри камеры</option></select></label></div></fieldset>
-<button type="button" class="soft" id="prev" hidden>← Назад</button> <button id="next">Далее →</button></form>
-<div id="result" hidden></div></section>
+<div class="answers ans-pc" role="radiogroup" aria-label="Обработка"><b>Обработка</b><label><input type="radio" name="pc" value="" checked><span>Нет компьютера / не знаю</span></label>
+<label><input type="radio" name="pc" value="yes"><span>Компьютер уже есть</span></label>
+<label><input type="radio" name="pc" value="edge"><span>Только внутри камеры</span></label>
+</div></div></fieldset>
+<div class="quiz-actions"><button type="button" class="soft" id="prev" hidden>← Назад</button> <button id="next">Далее →</button></div></form>
+<div id="result" hidden></div></dialog>
 <section id="request" data-ym-block><a class="close" href="#top">Закрыть ×</a><h2>Запросить КП или консультацию</h2>
 <p>Сообщите модель или опишите задачу. Инженер проверит совместимость оборудования.</p><details id="summary" hidden><summary>Ваш подбор</summary><p id="kit"></p></details>
 <div id="custom-summary"></div><form id="lead" action="https://formspree.io/f/xaqllkqo" method="post"><input type="hidden" name="_subject" value="Заявка на камеры машинного зрения"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
@@ -185,7 +210,28 @@
 <a href="#request" data-intent="sku">Уточнить цену и срок по артикулу</a></details>
 </section>
 
-<section class="demo"><h2>Что можно проверить на линии</h2><div class="scene"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/images/vision/defects-caps.webp" alt="Проверка крышек"><div><h3>Проверка крышек</h3><p>На снимках видны различия в цвете и форме крышек. Чтобы программа отличала брак от бликов, зафиксируем подсветку и сравним образцы годных и дефектных деталей.</p></div></div><div class="scene"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/images/vision/barcode-check.webp" alt="Проверка штрихкода на упаковке"><div><h3>Проверка штрихкода на упаковке</h3><p>Если часть штрихов не пропечатана, считыватель может не распознать код. Для проверки пришлите этикетку в натуральную величину. Для оценки качества печати по стандарту нужен верификатор.</p></div></div><small>Примеры задач. Для проверки на вашей линии понадобятся образцы продукции.</small></section>
+<section class="demo" id="examples"><h2>Что можно проверить на линии</h2><div class="scene"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/images/vision/defects-caps.webp" alt="Проверка крышек"><div><h3>Проверка крышек</h3><p>На снимках видны различия в цвете и форме крышек. Чтобы программа отличала брак от бликов, зафиксируем подсветку и сравним образцы годных и дефектных деталей.</p></div></div><div class="scene"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/images/vision/barcode-check.webp" alt="Проверка штрихкода на упаковке"><div><h3>Проверка штрихкода на упаковке</h3><p>Если часть штрихов не пропечатана, считыватель может не распознать код. Для проверки пришлите этикетку в натуральную величину. Для оценки качества печати по стандарту нужен верификатор.</p></div></div><h3 class="sample-heading">Как выглядит дефект в кадре</h3>
+<p>На схемах слева показан годный образец, справа выделено отклонение.</p>
+<div class="defect-grid">
+<div><svg viewBox="0 0 280 124" role="img" aria-label="На правой детали отсутствует одно из четырёх отверстий">
+<path fill="#c6d6e8" d="M22 18h96v88H22zM162 18h96v88h-96z"/>
+<path stroke="#294467" stroke-width="16" stroke-linecap="round" d="M42 38h.1M98 38h.1M42 86h.1M98 86h.1M182 38h.1M238 38h.1M182 86h.1"/>
+<circle cx="238" cy="86" r="15" fill="none" stroke="#b53a19" stroke-width="3" stroke-dasharray="5 3"/></svg>
+<h4>Пропущено отверстие</h4><p>Проверяем каждую позицию по чертежу. Свет за деталью помогает увидеть сквозные отверстия.</p></div>
+<div><svg viewBox="0 0 280 124" role="img" aria-label="На правой коробке этикетка наклеена с перекосом">
+<path fill="#c6d6e8" d="M14 22h112v80H14zM154 22h112v80H154z"/>
+<g fill="white" stroke="#294467" stroke-width="2"><rect x="34" y="41" width="72" height="42"/><rect x="174" y="41" width="72" height="42" transform="rotate(13 210 62)"/></g>
+<path stroke="#294467" stroke-width="5" d="M46 54h48M46 65h29M199 51l35 8M196 62l22 5"/>
+<path fill="none" stroke="#b53a19" stroke-width="3" stroke-dasharray="5 3" d="M168 41h87v42h-87z"/></svg>
+<h4>Этикетка наклеена криво</h4><p>Сравниваем угол этикетки с краем коробки. Допустимый наклон задаём по требованиям к упаковке.</p></div>
+<div><svg viewBox="0 0 280 124" role="img" aria-label="Справа на внешней кромке кольца виден скол">
+<g fill="#9db7d2"><circle cx="70" cy="62" r="46"/><circle cx="210" cy="62" r="46"/></g>
+<g fill="#eff5fc"><circle cx="70" cy="62" r="25"/><circle cx="210" cy="62" r="25"/><path d="M230 12l-2 23 11 8 21-7Z"/></g>
+<circle cx="239" cy="32" r="19" fill="none" stroke="#b53a19" stroke-width="3"/></svg>
+<h4>Скол на кромке</h4><p>Сравниваем контур кольца с эталоном. Для выбора разрешения нужны диаметр кольца и размер самого мелкого скола.</p></div>
+</div>
+<a class="btn" href="#quiz">Подобрать камеру под свою задачу</a>
+</section>
 <section class="proof" id="integration">
 <h2>Сколько стоит внедрение на линии?</h2>
 <div class="pack-example">
@@ -211,7 +257,7 @@
 <p>На испытаниях определим минимальный размер заметного дефекта и частоту ложных срабатываний на рабочей скорости.</p></div>
 <div class="pack-photo"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/images/vision/control-module.webp" alt="Трёхмерная модель стойки с корпусом камеры и направляющими"><p class="pack-caption">3D-модель нашей сборки. Предварительный вариант</p></div>
 </div>
-<p><a href="https://promroboty.by/keysy/opticheskaya-sortirovka/">Другой проект с фотографиями — оптическая сортировка →</a></p>
+
 </section>
 
 <section class="faq"><h2>Что проверить до покупки</h2>
@@ -219,7 +265,7 @@
 <details><summary>Почему движущаяся деталь получается размытой?</summary>При скорости 1 м/с за выдержку 1 мс деталь пройдёт 1 мм. Мелкий дефект может исчезнуть на снимке. Помогут короткая выдержка и достаточно яркая подсветка.</details>
 <details><summary>Можно ли обойтись цеховым светом?</summary>Блики на упаковке могут закрыть код, а тень от станка — выглядеть как дефект. Проверим образцы при разном освещении. Для блестящей плёнки попробуем рассеянный свет, для контура детали — свет сзади.</details>
 <details><summary>Как выбрать объектив?</summary>Если взять слишком длинный фокус, края детали не попадут в кадр. Если слишком короткий — мелкий дефект займёт слишком мало пикселей. Сообщите ширину зоны контроля, расстояние до неё и размер дефекта.</details>
-<details><summary>MindVision или Hikrobot?</summary>Для своей программы внутри камеры рассмотрите MindVision ITAE. Для типовых проверок в штатной среде — Hikrobot SC. В SC6000 скрипты Python доступны для логики и обработки результатов. Для чтения кодов подойдёт серия Hikrobot ID.</details>
+
 <details><summary>Что можно заказать дополнительно?</summary>Подберём оптику, свет, мини-ПК и кронштейны. Разработаем чертежи креплений, рам и корпусов. Внедрение можно оплатить по факту приёмки работ. Срок и условия поставки оборудования согласуем отдельно.</details></section>
 <p>Не уверены в выборе? <a href="#request">Обсудить с инженером →</a></p>
 <script>
@@ -397,6 +443,7 @@ document.addEventListener('click',e=>{
  selectedQuote=a.hasAttribute('data-custom')?a.closest('#configure,#result').selection:null
  q('#custom-summary').textContent=''
  if(a.closest('#result')){
+ modal.close()
  const selected=pick(answers)
  offer(selected.slug)
 }else if(a.matches('[data-bundle],[data-device]')||a.dataset.intent){
@@ -427,20 +474,45 @@ function zoom(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',zoom);else zoom()
 offer(initial)
+const modal=q('#quiz')
+let originHash='',opener=null
+function syncModal(){
+ if(location.hash==='#quiz'){
+  if(!modal.open){modal.showModal();topStep()}
+ }else if(modal.open)modal.close()
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href="#quiz"]')
+ if(link){originHash=location.hash==='#quiz'?'':location.hash;opener=link}
+})
+function dismiss(){
+ history.replaceState(null,'',location.pathname+location.search+originHash)
+ modal.close()
+ if(opener)opener.focus({preventScroll:true})
+}
+modal.querySelector('.dismiss').onclick=dismiss
+modal.oncancel=e=>{e.preventDefault();e.stopImmediatePropagation();dismiss()}
+window.addEventListener('hashchange',syncModal)
+function topStep(){
+ const heading=step===4?q('#result h2'):fields[step].querySelector('legend')
+ if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+ modal.scrollTop=0
+}
 if(initial)wizard.elements.task.value=initial
 function show(n){
  step=n
  fields.forEach((f,i)=>f.hidden=n!==i)
- q('#step').textContent=n===4?'РЕЗУЛЬТАТ':(n+1)+' ИЗ 4'
+ q('#step').textContent=n===4?'Ваш подбор':'Шаг '+(n+1)+' из 4'
  q('progress').value=Math.min(n+1,4)
- q('#prev').hidden=!n
+ q('#prev').hidden=!n||n===4;wizard.hidden=n===4
  q('#next').hidden=n===4
  q('#next').textContent=n===3?'Показать комплект':'Далее →'
  q('#result').hidden=n!==4
  q('#msg').textContent='';if(n!==4){answers={};offer(n===0?initial:'');q('#summary').hidden=true;q('#kit').textContent=''}
 }
 show(0)
-q('#prev').onclick=()=>{show(step-1);q('#quiz').scrollIntoView()}
+syncModal()
+q('#prev').onclick=()=>{show(step-1);topStep()}
 function pick(a){
  let slug=a.task, moving=a.move==='belt'||+a.speed>0, note=[],parts=[]
  if(slug==='inspection'&&moving)slug='motion'
@@ -480,18 +552,19 @@ wizard.onsubmit=e=>{
  let {slug,parts,note}=pick(answers)
  show(4);offer(slug)
  let title=slug?'Предварительный комплект':'Нужна проверка инженера'
- q('#result').innerHTML='<h2>'+title+'</h2><ul>'+[...note,...parts].map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(slug?'':'<p>Передадим ответы инженеру для оценки.</p>')+'<a class="btn" href="#request">'+(slug?'Скачать типовое КП':'Обсудить с инженером')+'</a> <button class="soft" type="button" id="printkit">Распечатать подбор</button> <button class="soft" type="button" id="reset">Начать заново</button>'
+ q('#result').innerHTML='<h2>'+title+'</h2><ul>'+[...note,...parts].map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(slug?'':'<p>Передадим ответы инженеру для оценки.</p>')+'<a class="btn" href="#request">'+(slug?'Скачать типовое КП':'Обсудить с инженером')+'</a> <button class="soft" type="button" id="printkit">Распечатать подбор</button> <button class="soft" type="button" id="revise">Изменить ответы</button> <button class="soft" type="button" id="reset">Начать заново</button>'
  if(slug){
   const host=q('#result')
   makeEstimate(slug,answers,host)
   host.insertBefore(host.querySelector('.estimate'),host.querySelector('ul'))
  }
  q('#printkit').onclick=()=>{document.querySelector('.vision').classList.add('printkit');window.print();document.querySelector('.vision').classList.remove('printkit')}
- q('#reset').onclick=()=>{wizard.reset();show(0);q('#quiz').scrollIntoView()}
+ q('#revise').onclick=()=>{show(3);topStep()}
+ q('#reset').onclick=()=>{wizard.reset();if(initial)wizard.elements.task.value=initial;show(0);topStep()}
  q('#summary').hidden=false;q('#kit').textContent=[...note,...parts].join('\n')
  track('quiz_complete')
  }
- q('#quiz').scrollIntoView()
+ topStep()
 }
 channel.onchange=()=>{q("#emailField").hidden=channel.selectedIndex!==2;q("#whenField").hidden=channel.selectedIndex!==1;lead.elements.when.disabled=channel.selectedIndex!==1;lead.elements.email.disabled=channel.selectedIndex!==2;lead.elements.email.required=channel.selectedIndex===2;q('#callback').textContent=[q('#callback').dataset.default||'Заказать звонок','Связаться в Telegram','Получить ответ по почте'][channel.selectedIndex]}
 channel.onchange()
