@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html class="light" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<!-- @include partials/gtag.html -->
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link rel="preload" as="image" href="{{SITE_ROOT_PREFIX}}/assets/images/vision/hero-camera-conveyor.webp" fetchpriority="high"/>
+<link rel="icon" href="{{SITE_ROOT_PREFIX}}/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="{{SITE_ROOT_PREFIX}}/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="{{SITE_ROOT_PREFIX}}/favicon-16x16.png"/>
+<link rel="apple-touch-icon" href="{{SITE_ROOT_PREFIX}}/apple-touch-icon.png"/>
+<!-- @include partials/seo-meta.html -->
+<!-- @include partials/json-ld-extra.html -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-fixed": "#351000",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#2b364c",
+                        "on-surface": "#191c1d",
+                        "on-background": "#191c1d",
+                        "on-primary-fixed": "#001946",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#bbc6e2",
+                        "inverse-primary": "#b1c5ff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-container": "#0047ab",
+                        "surface-tint": "#2559bd",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-container": "#a5bdff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#3c475d",
+                        "tertiary-fixed": "#d7e2ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#fe6b00",
+                        "secondary-fixed-dim": "#ffb693",
+                        "surface": "#f8f9fa",
+                        "inverse-surface": "#2e3132",
+                        "primary-fixed": "#dae2ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#424d64",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#101b30",
+                        "surface-dim": "#d9dadb",
+                        "background": "#f8f9fa",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-surface-variant": "#434653",
+                        "on-secondary-container": "#572000",
+                        "outline-variant": "#c3c6d5",
+                        "secondary": "#a04100",
+                        "on-tertiary-container": "#b3bed9",
+                        "on-primary-fixed-variant": "#00419e",
+                        "primary": "#00327d",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed-variant": "#7a3000",
+                        "on-primary": "#ffffff",
+                        "outline": "#737784",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-fixed": "#ffdbcc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        html { scroll-padding-top: 4.5rem; }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .blueprint-grid { background-image: radial-gradient(rgba(195, 198, 213, 0.4) 0.5px, transparent 0.5px); background-size: 32px 32px; }
+        .blueprint-lines { background-image: linear-gradient(rgba(195, 198, 213, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(195, 198, 213, 0.1) 1px, transparent 1px); background-size: 100px 100px; }
+        .machined-gradient { background: linear-gradient(135deg, #00327d 0%, #0047ab 100%); }
+        .hero-overlay {
+            background:
+                linear-gradient(to top, rgb(15 23 42 / 0.92) 0%, rgb(15 23 42 / 0.5) 42%, rgb(15 23 42 / 0.15) 72%),
+                linear-gradient(90deg, rgb(15 23 42 / 0.9) 0%, rgb(15 23 42 / 0.45) 48%, rgb(15 23 42 / 0.15) 100%);
+        }
+        .cyber-border { position: relative; }
+        .cyber-border::after { content: ''; position: absolute; top: -1px; left: -1px; right: -1px; bottom: -1px; border: 1px solid rgba(0, 50, 125, 0.2); pointer-events: none; }
+    </style>
+<link rel="stylesheet" href="{{SITE_ROOT_PREFIX}}/assets/vision/shop.css"/>
+<link rel="stylesheet" href="{{SITE_ROOT_PREFIX}}/assets/vision/shop.css"/>
+<link rel="stylesheet" href="{{SITE_ROOT_PREFIX}}/assets/vision/shop.css"/>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-primary blueprint-lines">
+<!-- @include partials/header.html -->
+<main class="vision" id="top">
+<p><a href="{{VISION_PRODUCT_HREF}}">← Все камеры</a></p><article><img class="product" src="{{SITE_ROOT_PREFIX}}/assets/vision/inspection.png" alt="MindVision MV-GE502C-T1V-C"><h1>Контроль дефектов и сборки</h1><strong>MindVision MV-GE502C-T1V-C</strong><p>Проверить, на месте ли уплотнение, совпадает ли цвет крышки, нет ли скола на кромке. Снимок делаем в момент остановки детали.</p><p>Минск ≈ 4 220 BYN · Москва ≈ 119 300 RUB</p><div class="subcta"><a class="btn" href="#request">Скачать КП</a><a class="btn soft" href="#quiz">Подобрать комплект</a></div></article>
+<section id="quiz" data-ym-block><a class="close" href="#top">Закрыть ×</a>
+<small>ПОДБОР КОМПЛЕКТА　 /　 <span id="step"></span></small>
+<h2>Что понадобится на вашей линии?</h2>
+<p>Неизвестные параметры можно пропустить. Объясним выбор каждого компонента.</p>
+<progress max="4" value="1"></progress>
+<form id="wizard" method="dialog">
+<fieldset><legend>Что нужно сделать?</legend>
+<label>Задача<select name="task" required><option value="">Выберите задачу</option><option value="inspection">Найти дефект или проверить сборку</option><option value="codes">Считать Data Matrix или QR</option><option value="motion">Найти деталь на ленте для робота</option><option value="speed">Снять быстрый процесс по кадрам</option><option value="edge">Запустить своё ПО внутри камеры</option><option value="other">Другая задача или пока не знаю</option></select></label>
+<label>Что важно увидеть? <textarea name="detail" rows="2" placeholder="Например, царапину на блестящем металле"></textarea></label></fieldset>
+<fieldset hidden><legend>Как движется объект?</legend>
+<label>Во время съёмки<select name="move"><option value="">Пока не знаю</option><option value="still">Стоит или останавливается</option><option value="belt">Движется непрерывно</option></select></label>
+<div class="row"><label>Скорость, м/с<input name="speed" type="number" step="any" min="0" inputmode="decimal" placeholder="Если известна"></label><label>Нужно кадров/с<input name="fps" type="number" min="1" inputmode="numeric" placeholder="Если известно"></label></div></fieldset>
+<fieldset hidden><legend>Какая зона должна попасть в кадр?</legend>
+<div class="row"><label>Ширина зоны, мм<input name="width" type="number" min="1" inputmode="numeric" placeholder="Например, 300"></label><label>От объектива до детали, мм<input name="dist" type="number" min="1" inputmode="numeric" placeholder="Например, 600"></label></div>
+<label>Поверхность или признак<select name="surface"><option value="">Нужно уточнить</option><option value="matte">Матовая поверхность</option><option value="gloss">Блики, металл, плёнка</option><option value="shape">Контур или отверстие</option><option value="color">Важен цвет</option></select></label></fieldset>
+<fieldset hidden><legend>Что уже есть на месте?</legend>
+<div class="row"><label>Освещение<select name="light"><option value="">Только цеховой свет / не знаю</option><option value="yes">Есть машинная подсветка</option></select></label>
+<label>Оптика<select name="lens"><option value="">Нужен объектив / не знаю</option><option value="yes">Есть объектив</option></select></label>
+<label>Крепление<select name="mount"><option value="">Пока не знаю</option><option value="have">Есть стойка или кронштейн</option><option value="stock">Нужен готовый кронштейн</option><option value="custom">Нужен нестандартный узел</option><option value="frame">Нужна рама над линией</option><option value="housing">Нужен защитный корпус</option></select></label>
+<label>Место установки<input name="site" placeholder="Например, вибрация, пыль, мойка"></label>
+<label>Обработка<select name="pc"><option value="">Нет компьютера / не знаю</option><option value="yes">Компьютер уже есть</option><option value="edge">Только внутри камеры</option></select></label></div></fieldset>
+<button type="button" class="soft" id="prev" hidden>← Назад</button> <button id="next">Далее →</button></form>
+<div id="result" hidden></div></section>
+<section id="request" data-ym-block><a class="close" href="#top">Закрыть ×</a><h2>Запросить КП или консультацию</h2>
+<p>Сообщите модель или опишите задачу. Инженер проверит совместимость оборудования.</p><details id="summary" hidden><summary>Ваш подбор</summary><p id="kit"></p></details>
+<form id="lead" action="https://formspree.io/f/xaqllkqo" method="post"><input type="hidden" name="_subject" value="Заявка на камеры машинного зрения"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+<label>Артикул или вопрос<input name="model" placeholder="Если уже знаете модель"></label>
+<div class="row"><label>Телефон *<input name="phone" type="tel" autocomplete="tel" required placeholder="+375 … или +7 …"></label><label id="emailField" hidden>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="Для ответа по почте"></label></div>
+<div class="row"><label>Связаться со мной<select name="channel"><option>По телефону</option><option>В Telegram</option><option>По электронной почте</option></select></label><label id="whenField" hidden>Имя пользователя в Telegram<input name="when" placeholder="@username"></label></div>
+<details><summary>Добавить город и количество</summary><div class="row"><label>Город доставки<input name="city" autocomplete="address-level2" placeholder="Минск или Москва"></label><label>Количество<input name="qty" type="number" value="1" min="1"></label></div>
+</details><div id="variants" hidden><label>Какое предложение скачать?<select id="version" name="version"><option value="">Только камера или считыватель</option><option value="-kit">Типовой комплект</option></select></label><p id="offer"></p></div><button value="contact" id="callback">Запросить звонок и КП</button> <button value="pdf" class="soft" id="download" hidden>Скачать коммерческое предложение</button>
+<p class="policy">Отправляя форму, вы соглашаетесь с обработкой данных в соответствии с <a href="{{PRIVACY_PAGE_HREF}}">политикой конфиденциальности</a>.</p><div role="status" id="msg"></div></form><p><strong>ООО «Промышленные роботы»</strong></p>
+<div class="contact"><a href="tel:+375255092206">+375 25 509 22 06</a><a href="https://t.me/+375255092206">Telegram ↗</a><a href="mailto:info@promroboty.by">info@promroboty.by</a></div>
+</section>
+
+
+<section><ul><li>5 Мп, 2592 × 1944</li><li>До 24 кадров/с</li><li>Цветная, AR0522, пиксель 2,2 мкм</li><li>Построчный затвор, GigE, без PoE</li></ul>Для проверки нужны компьютер, объектив и свет. Алгоритм подберём по образцам. Если лента движется непрерывно, рассмотрите GE501.<p><b>Для подбора</b> · Какой самый маленький дефект нужно увидеть? Укажите размер поля в мм и пришлите фото годной детали и брака.</p></section><a href="https://www.mindvision.ltd/sys-pd/125.html">Страница производителя ↗</a><section><details><summary>Доставка, крепления и внедрение</summary><p>Ориентир за одну отдельную отправку с доставкой. Итог уточним по городу, количеству и наличию на складе. Срок от трёх недель, зависит от региона, партии и наличия. Предоставим договор, счёт, отгрузочные и необходимые сопроводительные документы.</p><p><b>Крепления и чертежи</b> · Отдельно поставим готовые кронштейны или разработаем чертежи специальных креплений, рам и защитных корпусов. Для оценки достаточно начать с фото места установки и основных размеров.</p><b>Поможем подобрать камеру и объектив.</b> Работы по внедрению можно оплатить после приёмки. Условия оплаты оборудования согласуем при заказе.</details></section><script>
+;(()=>{
+if(location.hash==='#contacts'||location.hash==='#how')location.replace(location.hash==='#contacts'?'#request':'#quiz')
+
+const catalog={"inspection": ["MindVision MV-GE502C-T1V-C", "Минск ≈ 4 220 BYN · Москва ≈ 119 300 RUB", "Проверка матовых деталей на неподвижном столе", "Объектив MindVision MV-LD-16-10M-JT05, 16 мм, Кольцевая подсветка MV-RIR130-W, белая, 24 В, Контроллер освещения MV_SDT24120_4CH"], "codes": ["Hikrobot MV-ID2013EMI-05-WBP-U", "Минск ≈ 1 920 BYN · Москва ≈ 48 800 RUB", "Чтение этикеток на рабочем столе", "Шарнирный держатель со струбциной типа SmallRig 4862, Переходная пластина для считывателя"], "edge": ["MindVision MV-ITAE501GC-T-4G64G", "Минск ≈ 10 980 BYN · Москва ≈ 304 000 RUB", "Запуск программы заказчика на станке", "Объектив MindVision MV-LD-12-10M-B, 12 мм"], "motion": ["MindVision MV-GE501GM", "Минск ≈ 5 490 BYN · Москва ≈ 154 100 RUB", "Съёмка плоских деталей на освещённой ленте", "Объектив MindVision MV-LD-16-10M-JT05, 16 мм"], "speed": ["MindVision MV-SUA134GM", "Минск ≈ 4 650 BYN · Москва ≈ 131 300 RUB", "Запись работы механизма на стенде", "Объектив MindVision MV-LD-16-10M-JT05, 16 мм"]},initial='inspection',endpoint=document.getElementById('lead').action,q=s=>document.querySelector(s),wizard=q('#wizard'),lead=q('#lead'),fields=[...wizard.querySelectorAll('fieldset')],channel=lead.elements.channel
+let step=0,active=initial,answers={},busy=false
+window.cameraEvents=[]
+for(const link of document.querySelectorAll('a.option, a[href="{{VISION_PRODUCT_HREF}}"]')){
+ const url=new URL(link.href)
+ for(const key of ['utm_source','utm_medium','utm_campaign','utm_content']){const value=new URLSearchParams(location.search).get(key);if(value)url.searchParams.set(key,value)}
+ link.href=url.href
+}
+function track(event,params={}){
+ const safe={task:answers.task||initial||'general',camera:active||'review',...params}
+ window.cameraEvents.push({event,...safe})
+ if(endpoint&&window.gtag)gtag('event',event,safe)
+}
+function offer(slug){
+ active=slug
+ q('#download').hidden=!slug
+ q('#variants').hidden=!slug
+ q('#version').value=''
+ q('#version').onchange=()=>{q('#offer').textContent=!slug?'':q('#version').value?catalog[slug][2]+'. В комплекте с '+catalog[slug][0]+' поставим следующее оборудование. '+catalog[slug][3]+'. Перед заказом сверим состав с вашей задачей.':catalog[slug][0]+'. Для скачивания укажите телефон.'}
+ q('#version').onchange()
+}
+offer(initial)
+if(initial)wizard.elements.task.value=initial
+function show(n){
+ step=n
+ fields.forEach((f,i)=>f.hidden=n!==i)
+ q('#step').textContent=n===4?'РЕЗУЛЬТАТ':(n+1)+' ИЗ 4'
+ q('progress').value=Math.min(n+1,4)
+ q('#prev').hidden=!n
+ q('#next').hidden=n===4
+ q('#next').textContent=n===3?'Показать комплект':'Далее →'
+ q('#result').hidden=n!==4
+ q('#msg').textContent='';if(n!==4){answers={};offer(n===0?initial:'');q('#summary').hidden=true;q('#kit').textContent=''}
+}
+show(0)
+q('#prev').onclick=()=>{show(step-1);q('#quiz').scrollIntoView()}
+function pick(a){
+ let slug=a.task, moving=a.move==='belt'||+a.speed>0, note=[],parts=[]
+ if(slug==='inspection'&&moving)slug='motion'
+ if(a.pc==='edge'&&['inspection','motion'].includes(slug))slug='edge'
+ if(slug==='other'){slug='';note.push('Нужны описание результата и пример изображения.')}
+ if(a.task==='codes'&&(moving||+a.width>89.6||(a.dist&&+a.dist!==120)||a.fps)){slug='';note.push('У базового считывателя фиксированная дистанция 120 мм и поле 89,6 мм. Для движения или заданного темпа нужен тест чтения и проверка запуска от датчика.')}
+ if(a.task==='speed'&&a.pc==='edge'){slug='';note.push('Для скоростной записи без ПК нужна камера с собственной памятью.')}
+ if(a.surface==='color'&&['motion','speed','codes'].includes(slug)){slug='';note.push('Монохромная версия не различает цвет. Проверим цветное исполнение.')}
+ if(slug&&+a.fps>({motion:24,inspection:24,edge:40,speed:212}[slug]||Infinity)){slug='';note.push('Требуемая частота выше возможности базовой камеры при полном разрешении. Уточним допустимое уменьшение кадра.')}
+ if(slug==='inspection'&&!a.move&&!a.speed)note.push('GE502 рассматриваем только при остановке детали. Если объект движется, проверим глобальный затвор.')
+ if(a.move==='still'&&+a.speed>0||a.move==='belt'&&a.speed==='0'){note.push('Скорость и режим движения противоречат друг другу. Вернитесь ко второму шагу.');slug=''}
+ if(slug)parts.push(catalog[slug][0]+' — '+({inspection:'для цветного кадра в остановке.',motion:'весь кадр фиксируется одновременно, что снижает искажения на ходу.',speed:'до 212 кадров/с при 1280 × 1024.',edge:'приложение выполняется на встроенном компьютере.',codes:'сам распознаёт код и передаёт результат по USB.'}[slug]))
+ if(a.task==='codes'){
+ parts.push(slug?'Объектив и белая подсветка встроены. Дополнительная оптика не нужна.':'Проверим оптику и свет на вашей этикетке, включая размер самого мелкого элемента.')
+ parts.push('Для передачи результата проверим принимающее устройство и программу. Отдельный ПК для распознавания не требуется.')
+ }else if(a.task!=='other'){
+ const w={inspection:5.7024,motion:8.4456,edge:8.4456}[slug]
+ let lens='Фокусное расстояние уточним по ширине кадра, дистанции и размеру сенсора.'
+ if(w&&+a.width&&+a.dist){
+ let f=w*a.dist/(+a.width+w)
+ lens='Расчётное фокусное расстояние около '+f.toFixed(1)+' мм для заданной ширины кадра. Проверим высоту поля, рабочую дистанцию и искажения.'
+ if(f>=14&&f<=18&&!a.lens)lens+=' Кандидат — MindVision MV-LD-16-10M-JT05, 16 мм. Проверим границы кадра.'
+ }
+ parts.push((a.lens?'Ваш объектив — сверим крепление и размер сенсора. ':'Объектив нужен для формирования изображения. ')+lens)
+ parts.push(a.light?'Проверим имеющийся свет на бликах и мерцании при рабочей выдержке.':({shape:'Контровой свет выделит силуэт.',gloss:'Рассеянный купольный свет уменьшит яркие отражения.',color:'Белый стабильный свет и баланс белого помогут сравнивать цвет.',matte:'Кольцевой свет MindVision MV-RIR130-W рассмотрим для равномерного освещения небольшой зоны.'}[a.surface]||'Подберём направленный или рассеянный свет по образцу, чтобы стабилизировать контраст.'))
+ if(moving||a.task==='speed')parts.push('Проверим короткую выдержку, достаточность света и синхронизацию импульса с камерой.'+(+a.speed?' За 100 мкс объект проходит '+(+a.speed*.1).toFixed(3)+' мм.':''))
+ parts.push(slug==='edge'?'Мини-ПК не нужен. Производительность встроенного процессора проверим на вашем алгоритме.':a.pc==='edge'?'Отдельный ПК исключён, проверим автономную обработку.':a.pc?'Оставляем ваш ПК после проверки портов, скорости записи и времени обработки.':a.task==='speed'?'Нужен ПК с USB 3.0 и быстрым SSD. На максимуме поток около 278 МБ/с при 8 битах.':'Рассмотрим промышленный мини-ПК Intel N100 для простых проверок. Для нейросети сначала замерим время обработки.')
+ }
+ parts.push(({have:'Проверим отверстия, жёсткость и диапазон регулировки вашей стойки. Второе крепление пока не закладываем.',stock:'Подберём и поставим регулируемый кронштейн. Проверим массу камеры с объективом и способ фиксации угла.',custom:'Разработаем чертёж специального кронштейна или переходной пластины по присоединительным размерам. Проверим доступ к кабелям.',frame:'Предложим чертежи рамы с узлами крепления камеры и света. Уточним пролёт, вибрацию и доступ для обслуживания.',housing:'Разработаем чертежи защитного корпуса. Уточним пыль, мойку, нагрев и влияние защитного окна на изображение.'})[a.mount]||'По фото места установки определим, достаточно ли готового кронштейна или нужны отдельные чертежи.')
+ return {slug,parts,note}
+}
+wizard.onsubmit=e=>{
+ e.preventDefault();e.stopImmediatePropagation()
+ if(!step)track('quiz_start')
+ if(step<3)show(step+1)
+ else{
+ answers=Object.fromEntries(new FormData(wizard))
+ let {slug,parts,note}=pick(answers)
+ show(4);offer(slug)
+ let title=slug?'Предварительный комплект':'Нужна проверка инженера'
+ q('#result').innerHTML='<h2>'+title+'</h2><ul>'+[...note,...parts].map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(slug?'<b>Цена устройства с доставкой. '+catalog[slug][1]+'</b>':'')+'<p>На консультации проверим выбор и отдельно посчитаем комплект.</p><a class="btn" href="#request">'+(slug?'Получить КП или консультацию':'Обсудить с инженером')+'</a> <button class="soft" type="button" id="printkit">Распечатать подбор</button> <button class="soft" type="button" id="reset">Начать заново</button>'
+ q('#printkit').onclick=()=>{document.querySelector('.vision').classList.add('printkit');window.print();document.querySelector('.vision').classList.remove('printkit')}
+ q('#reset').onclick=()=>{wizard.reset();show(0);q('#quiz').scrollIntoView()}
+ q('#summary').hidden=false;q('#kit').textContent=[...note,...parts].join('\n')
+ track('quiz_complete')
+ }
+ q('#quiz').scrollIntoView()
+}
+channel.onchange=()=>{q("#emailField").hidden=channel.selectedIndex!==2;q("#whenField").hidden=channel.selectedIndex!==1;lead.elements.email.disabled=channel.selectedIndex!==2;lead.elements.email.required=channel.selectedIndex===2;q('#callback').textContent=['Запросить звонок и КП','Связаться в Telegram','Получить ответ по почте'][channel.selectedIndex]}
+lead.onsubmit=async e=>{
+ e.preventDefault();e.stopImmediatePropagation()
+ if(busy)return
+ const msg=q('#msg'),phone=lead.elements.phone,kind=e.submitter?.value||'contact',slug=active
+ if(!/^([+]?375[0-9]{9}|[+]?7[0-9]{10})$/.test(phone.value.replace(/[ ()-]/g,''))){msg.textContent='Проверьте номер с кодом +375 или +7.';phone.focus();return}
+ if(kind==='pdf'&&!slug)return
+ const data=new FormData(lead)
+ for(const key of ['utm_source','utm_medium','utm_campaign','utm_content']){let val=new URLSearchParams(location.search).get(key);if(val)data.set(key,val.slice(0,100))}
+ data.set('intent',kind);data.set('product',catalog[slug]?.[0]||'Подбор');data.set('answers',JSON.stringify(answers));data.set('kit',q('#kit').textContent)
+ busy=true;msg.textContent='Проверяем заявку…'
+ try{
+ {
+ let res=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:data,signal:AbortSignal.timeout(15000)})
+ if(!res.ok)throw Error()
+ msg.textContent='Спасибо, заявку получили. Свяжемся выбранным способом. '
+ if(window.gtag)gtag('event','form_submit',{event_category:'engagement',event_label:'Contact Form'})
+ if(typeof ym==='function')ym(110019683,'reachGoal','generate_lead')
+ track('generate_lead',{lead_type:kind,method:['phone','telegram','email'][channel.selectedIndex]})
+ }
+ if(kind==='pdf'){let a=document.createElement('a');a.href='{{SITE_ROOT_PREFIX}}/assets/vision/'+slug+data.get('version')+'.pdf';a.download=slug+data.get('version')+'.pdf';a.textContent='Открыть PDF';msg.append(a);a.click();track('kp_download',{event_category:'conversion',link_url:a.href});if(typeof ym==='function')ym(110019683,'reachGoal','kp_download')}
+ }catch{msg.textContent='Не удалось подтвердить приём заявки. Данные остались в форме. Позвоните нам или напишите в Telegram.'}
+ finally{busy=false}
+}
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(!a)return;let method=a.protocol==='tel:'?'phone':a.protocol==='mailto:'?'email':a.hostname==='t.me'?'telegram':'';if(method&&method!=="phone")track('contact_click',{method})})
+
+})();
+</script>
+</main>
+<!-- @include partials/footer.html -->
+</body>
+</html>

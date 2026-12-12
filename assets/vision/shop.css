@@ -1,0 +1,171 @@
+.vision *{box-sizing:border-box}
+.vision{background:#edf1f3;color:#132f42;margin:auto;max-width:1080px;padding:4%;font:17px/1.48 Arial,sans-serif}
+.vision article,.vision section{padding:clamp(20px,4vw,48px);background:white;border-radius:14px;margin:14px 0}
+.vision article{background:#103046;color:white}
+.vision h1{font-size:clamp(30px,5vw,54px);line-height:1.07;letter-spacing:-.03em}
+.vision h2{line-height:1.2}
+.vision small,.vision b{color:#05706b}
+.vision article small,.vision article a{color:#87e8d7}
+.vision a{color:inherit}
+.vision .tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.vision .tasks section{margin:0;padding:26px}
+.vision button,.vision input,.vision .btn{font:inherit;padding:12px;border-radius:7px;border:1px solid #b2c2cc;margin:5px 0;max-width:100%}
+.vision button,.vision .btn{cursor:pointer;background:#006961;color:white;border:0;text-decoration:none;display:inline-block}
+.vision p{max-width:70ch}
+.vision li{margin:5px 0}
+.vision aside{font-size:14px;color:#764014}
+.vision strong{display:block;font-size:19px}
+@media  print{.vision{padding:0;background:white;font-size:11pt}
+.vision article,.vision section{padding:14pt;margin:6pt 0}
+.vision section{border:1px solid #ccdadf}
+.vision h1{font-size:23pt}
+.vision h2{font-size:14pt}
+.vision strong{font-size:13pt}
+}
+.vision{overflow-wrap:anywhere;padding-bottom:90px}
+.vision input,.vision select,.vision textarea,.vision button{font:inherit;min-height:48px}
+.vision select,.vision textarea,.vision form input{background:#fff;color:#103046;width:100%;border:1px solid #879ba6;border-radius:8px;padding:12px;margin:6px 0 14px}
+.vision label{display:block;font-weight:bold;font-size:16px}
+.vision select,.vision input,.vision textarea{font-weight:400}
+.vision button:hover,.vision .btn:hover{background:#00514d}
+.vision button:disabled{opacity:.55}
+.vision button:focus-visible,.vision a:focus-visible,.vision input:focus-visible,.vision select:focus-visible{outline:3px solid #ed9627;outline-offset:3px}
+.vision progress{width:100%;accent-color:#00776d;height:10px}
+.vision fieldset{border:0;padding:0;min-width:0;margin:16px 0}
+.vision legend{font-size:23px;font-weight:bold;margin-bottom:12px}
+.vision .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:0 14px}
+.vision .soft{background:#e2f2ef;color:#13544f}
+.vision .contact{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.vision .contact a{padding:12px;background:#edf3f7;text-decoration:none;border-radius:9px}
+.vision #result li{margin:14px 0}
+.vision #quiz,.vision #request{scroll-margin:16px}
+.vision #kit{white-space:pre-line;font-size:15px}
+.vision #msg{padding-top:12px}
+.vision summary{cursor:pointer}
+@media (max-width:680px){.vision nav a{font-size:15px;color:white;text-decoration:none;padding:14px 5px}
+.vision button,.vision .btn{width:100%;text-align:center}
+.vision section{padding:18px}
+.vision h2{font-size:23px}
+.vision .tasks section{padding:20px}
+.vision{font-size:16px}
+.vision article a{display:block;padding:12px 0}
+}
+@media  print{.vision.printkit>*:not(#quiz):not(footer){display:none!important}
+.vision.printkit #quiz>*:not(#result),.vision.printkit #result a,.vision.printkit #result button{display:none!important}
+.vision.printkit #result:after{content:"Предварительный подбор · 12.12.2026 · Цена устройства с доставкой за 1 шт. Оптика, свет, компьютер, крепления и чертежи отдельно. Объясним выбор на консультации."}
+}
+.vision{background:#f3f6f8;color:#112d42;padding:0 24px 42px;max-width:1130px}
+.vision aside{font-size:12px;color:#70502e;padding:5px 0}
+.vision .shipping{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vision header a,.vision a.second{font-weight:bold;text-decoration:none}
+.vision header strong{letter-spacing:-.6px}
+.vision article.hero{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;background:white;color:#102d44;margin:0;padding:4.5%;gap:3%}
+.vision article.hero small,.vision article.hero a.second{color:#006961}
+.vision small{font-weight:bold;letter-spacing:.08em}
+.vision h1{font-size:clamp(35px,5vw,60px);letter-spacing:-.045em;margin:16px 0}
+.vision article.hero p{max-width:490px;font-size:19px;color:#415969}
+.vision figure{margin:0;text-align:center}
+.vision figure img{width:100%;height:280px;object-fit:contain}
+.vision figcaption,.vision .fine,.vision .shipping{font-size:14px;color:#50697b}
+.vision .fine{margin-top:5px}
+.vision .shipping{padding:17px 0 4px}
+.vision button,.vision .btn{font-weight:600;padding:14px 20px}
+.vision a.second{display:inline-block;font-size:15px;padding:14px}
+.vision .tasks{display:block;background:white;border-radius:14px;padding:0 22px}
+.vision .option{display:grid;grid-template-columns:1.25fr 1fr auto;align-items:center;gap:14px;padding:20px 4px;text-decoration:none;border-bottom:1px solid #dae4e9}
+.vision .option:hover{color:#006961;background:#f2faf8}
+.vision .option span{font-size:14px;color:#496377}
+.vision .option b{font-size:14px}
+.vision .option:last-child{border:0}
+.vision .faq{padding:20px 26px}
+.vision .faq h2{margin:6px 0}
+.vision .faq details{border-bottom:1px solid #e3eaee;padding-bottom:12px}
+.vision .faq summary{font-weight:bold;padding:14px 0 3px}
+.vision #quiz:not(:target),.vision #request:not(:target){display:none}
+.vision #quiz,.vision #request{max-width:760px;margin:18px auto;border-top:4px solid #00786c}
+.vision #request h2,.vision #quiz h2{margin:8px 0}
+.vision .close{float:right;padding:8px;font-size:15px}
+.vision .contact{font-size:15px}
+.vision #offer:empty{display:none}
+.vision #lead details{margin-bottom:14px}
+.vision #lead summary{padding:10px 0}
+.vision footer a{padding:12px 0}
+.vision .subcta{display:flex;gap:10px;flex-wrap:wrap}
+.vision .subcta a{color:white}
+.vision .subcta .soft{color:#134342}
+.vision article .subcta .btn:first-child{background:#92e9d8;color:#123543}
+@media (max-width:760px){.vision{padding:0 14px 22px}
+.vision header strong,.vision header a{font-size:14px}
+.vision article.hero{display:block;position:relative;padding:22px}
+.vision figure{position:absolute;right:15px;top:15px;width:21%}
+.vision figure img{height:74px}
+.vision figcaption{display:none}
+.vision article.hero small{font-size:10px;letter-spacing:0}
+.vision article.hero h1{font-size:clamp(27px,7vw,39px);max-width:74%}
+.vision article.hero p{font-size:16px}
+.vision article.hero a.second{text-align:center;width:100%;padding:11px 0}
+.vision .fine{text-align:center;font-size:13px}
+.vision .shipping{font-size:13px}
+.vision .option{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:16px 0}
+.vision .option strong{font-size:17px}
+.vision .tasks,.vision .faq{padding:0 16px}
+.vision .faq{padding:14px}
+.vision .option b{font-size:13px}
+.vision .close{float:none;display:block;padding:0 0 10px}
+.vision #quiz,.vision #request{padding:16px}
+.vision .contact a{padding:10px}
+.vision .subcta{gap:0}
+}
+@media  print{.vision.printkit #quiz:not(:target){display:block}
+}
+@media (max-width:760px){.vision figure{width:34%;top:50px;right:4px}
+.vision figure img{height:92px}
+.vision article.hero h1{position:relative;z-index:1}
+}
+.vision{font-family:Inter,Arial,sans-serif;background:#f8f9ff;color:#191c22}
+.vision h1,.vision h2,.vision h3,.vision header strong{font-family:"Space Grotesk",Inter,Arial,sans-serif;font-weight:700;letter-spacing:-.02em}
+.vision header strong{text-transform:uppercase;font-size:16px}
+.vision article,.vision section,.vision button,.vision .btn,.vision .tasks,.vision form input,.vision select,.vision textarea,.vision .contact a{border-radius:0}
+.vision article.hero{display:block;color:white;padding:6% 5%;background:radial-gradient(#c3c6d538 .5px,transparent .5px) 0 0/32px 32px,linear-gradient(90deg,#06162bf5,#0b2037ca 53%,#12243d33),url(../images/vision/hero-camera-conveyor.webp) center/cover}
+.vision article.hero>div{max-width:640px}
+.vision article.hero p,.vision article.hero a.second,.vision .fine{color:white}
+.vision article.hero small{color:#d5e3ff}
+.vision button,.vision .btn,.vision article .subcta .btn:first-child{background:linear-gradient(135deg,#00327d,#0047ab);color:white;letter-spacing:.1em;text-transform:uppercase;font-size:12px;font-weight:800;box-shadow:0 6px 12px #00327d20}
+.vision button:hover,.vision .btn:hover{background:#002961}
+.vision .soft,.vision .subcta .soft{background:#e2ebff;color:#00327d}
+.vision b,.vision small,.vision .option:hover,.vision .option b,.vision .close{color:#00327d}
+.vision #request,.vision #quiz{border-color:#00327d}
+.vision progress{accent-color:#00327d}
+.vision article:not(.hero){background:#101f36}
+.vision article:not(.hero) small{color:#dbe7ff}
+.vision .product{float:right;width:26%;max-height:160px;object-fit:contain;background:white;margin:0 0 14px 14px}
+.vision .subcta{clear:both}
+.vision #offer{font-size:15px}
+.vision #download{margin-bottom:14px}
+.vision .fine{margin:8px 0}
+.vision .shipping{line-height:1.55}
+@media (max-width:760px){.vision article.hero{padding:24px 18px;background:linear-gradient(#071c32c9,#071c32ee),url(../images/vision/hero-camera-conveyor.webp) 60% center/cover}
+.vision article.hero h1{max-width:100%;font-size:clamp(29px,8.5vw,39px)}
+.vision header strong{font-size:12px;max-width:48%}
+.vision header a{font-size:13px}
+.vision .product{float:none;display:block;width:128px;height:80px;margin:0 0 16px}
+.vision .subcta .btn{letter-spacing:.05em}
+}
+
+.vision{padding-top:112px;padding-bottom:110px}
+.vision [hidden]{display:none!important}
+.vision h2{font-size:1.55em;font-weight:700;margin:22px 0 14px}
+.vision p{margin:14px 0}
+.vision ul{list-style:disc;padding-left:22px;margin:12px 0}
+.vision .hero h1{font-weight:700}
+.vision article h1{font-weight:700;margin:16px 0}
+.vision input,.vision textarea,.vision select{font-size:16px;border:1px solid #879ba6}
+.vision select{padding-right:32px}
+.vision #quiz,.vision #request,.vision #tasks{scroll-margin-top:110px}
+.vision #request a:not(.btn),.vision .close,.vision>p>a{text-decoration:underline}
+.vision .policy{font-size:14px}
+.vision .option{line-height:1.45}
+.vision .btn,.vision button{display:inline-flex;align-items:center;justify-content:center}
+.vision .faq summary{display:list-item}
+@media(max-width:760px){.vision{padding-top:90px}.vision h2{font-size:22px}}
+@media print{body:has(.vision.printkit)> :not(.vision),.vision.printkit>:not(#quiz){display:none!important}.vision{padding:0}}
