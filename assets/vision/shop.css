@@ -416,6 +416,10 @@
 .vision #result details summary{color:#00327d;min-height:48px;padding-block:12px;font-weight:600}
 .vision #result>a[data-result-pdf]{margin-block:14px}
 .vision #result .estimate~a[data-result-pdf]{color:#00327d;background:#edf3ff;text-transform:none;letter-spacing:0}
+.vision #request .contact a{min-height:44px;text-align:center}
+@media (max-width:600px){.vision #request .contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vision #request .contact a:first-child,.vision #request .contact a:last-child{grid-column:1/-1}
+}
 
 html:has(.vision #quiz[open]){overflow:hidden}
 body:has(.vision)>a.fixed{display:none!important}

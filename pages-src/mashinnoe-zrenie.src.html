@@ -181,11 +181,11 @@
 <div id="variants" hidden><label>Какое предложение скачать?<select id="version" name="version"><option value="">Только камера или считыватель</option><option value="-kit">Типовой комплект</option></select></label><p id="offer"></p></div><label id="modelField">Артикул или вопрос (если есть)<input name="model" placeholder="Например, MV-GE502C"></label><div class="match" role="status"></div>
 <label id="questionField" hidden><span>Что нужно проверить?</span><textarea id="question" name="question" rows="3"></textarea></label>
 <div class="row"><label>Телефон для связи *<input name="phone" type="tel" autocomplete="tel" aria-describedby="phoneError" required placeholder="+375 … или +7 …"><span id="phoneError" class="error" role="alert"></span></label><label id="emailField" hidden>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="Для ответа по почте"></label></div>
-<div class="row"><label>Связаться со мной<select name="channel"><option>По телефону</option><option>В Telegram</option><option>По электронной почте</option></select></label><label id="whenField" hidden>Имя пользователя в Telegram<input name="when" placeholder="@username"></label></div>
+<div class="row"><label>Связаться со мной<select name="channel"><option>По телефону</option><option>В Telegram</option><option>По электронной почте</option><option>В WhatsApp</option></select></label><label id="whenField" hidden>Имя пользователя в Telegram<input name="when" placeholder="@username"></label></div>
 <details><summary>Добавить город и количество</summary><div class="row"><label>Город доставки<input name="city" autocomplete="address-level2" placeholder="Минск или Москва"></label><label>Количество<input name="qty" type="number" value="1" min="1"></label></div>
 </details><button value="pdf" class="soft" id="download" hidden>Скачать КП в PDF</button><button value="contact" id="callback">Заказать звонок</button>
 <p class="policy">Отправляя форму, вы соглашаетесь с обработкой данных в соответствии с <a href="{{PRIVACY_PAGE_HREF}}">политикой конфиденциальности</a>.</p><div role="status" id="msg"></div></form><p><strong>ООО «Промышленные роботы»</strong></p>
-<div class="contact"><a href="tel:+375255092206">+375 25 509 22 06</a><a href="https://t.me/+375255092206">Telegram ↗</a><a href="mailto:info@promroboty.by">info@promroboty.by</a></div>
+<div class="contact"><a href="tel:+375255092206">+375 25 509 22 06</a><a href="https://t.me/+375255092206">Telegram ↗</a><a href="https://wa.me/375255092206" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="mailto:info@promroboty.by">info@promroboty.by</a></div>
 </section>
 
 <dialog class="viewer" aria-label="Увеличенное изображение"><button type="button">Закрыть ×</button><img alt=""></dialog>
@@ -622,7 +622,7 @@ wizard.onsubmit=e=>{
  }
  topStep()
 }
-channel.onchange=()=>{q("#emailField").hidden=channel.selectedIndex!==2;q("#whenField").hidden=channel.selectedIndex!==1;lead.elements.when.disabled=channel.selectedIndex!==1;lead.elements.email.disabled=channel.selectedIndex!==2;lead.elements.email.required=channel.selectedIndex===2;q('#callback').textContent=[q('#callback').dataset.default||'Заказать звонок','Связаться в Telegram','Получить ответ по почте'][channel.selectedIndex]}
+channel.onchange=()=>{q("#emailField").hidden=channel.selectedIndex!==2;q("#whenField").hidden=channel.selectedIndex!==1;lead.elements.when.disabled=channel.selectedIndex!==1;lead.elements.email.disabled=channel.selectedIndex!==2;lead.elements.email.required=channel.selectedIndex===2;q('#callback').textContent=[q('#callback').dataset.default||'Заказать звонок','Связаться в Telegram','Получить ответ по почте','Получить ответ в WhatsApp'][channel.selectedIndex];phoneInput.parentElement.firstChild.textContent=channel.selectedIndex===3?'Номер WhatsApp *':'Телефон для связи *'}
 channel.onchange()
 lead.onsubmit=async e=>{
  e.preventDefault();e.stopImmediatePropagation()
@@ -642,13 +642,13 @@ lead.onsubmit=async e=>{
  msg.textContent='Спасибо, заявку получили. Свяжемся выбранным способом. '
  if(window.gtag)gtag('event','form_submit',{event_category:'engagement',event_label:'Contact Form'})
  if(typeof ym==='function')ym(110019683,'reachGoal','generate_lead')
- track('generate_lead',{purpose,lead_type:kind,method:['phone','telegram','email'][channel.selectedIndex]})
+ track('generate_lead',{purpose,lead_type:kind,method:['phone','telegram','email','whatsapp'][channel.selectedIndex]})
  }
  if(kind==='pdf'){let a=document.createElement('a');a.href='{{SITE_ROOT_PREFIX}}/assets/vision/'+slug+data.get('version')+'.pdf';a.download=slug+data.get('version')+'.pdf';a.textContent='Открыть PDF';msg.append(a);a.click();track('kp_download',{event_category:'conversion',link_url:a.href});if(typeof ym==='function')ym(110019683,'reachGoal','kp_download')}
  }catch{msg.textContent='Не удалось подтвердить приём заявки. Данные остались в форме. Позвоните нам или напишите в Telegram.'}
  finally{busy=false;lead.querySelectorAll('button').forEach(b=>b.disabled=false);msg.scrollIntoView({block:'nearest'})}
 }
-document.addEventListener('click',e=>{let a=e.target.closest('a');if(!a)return;let method=a.protocol==='tel:'?'phone':a.protocol==='mailto:'?'email':a.hostname==='t.me'?'telegram':'';if(method&&method!=="phone")track('contact_click',{method})})
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(!a)return;let method=a.protocol==='tel:'?'phone':a.protocol==='mailto:'?'email':a.hostname==='t.me'?'telegram':a.hostname==='wa.me'?'whatsapp':'';if(method&&method!=="phone")track('contact_click',{method})})
 
 })();
 </script>
