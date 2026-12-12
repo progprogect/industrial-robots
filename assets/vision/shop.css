@@ -230,9 +230,6 @@
 .vision .viewer img{width:100%;max-height:70vh;object-fit:contain}
 .vision .viewer::backdrop{background:#031736ce}
 .vision #integration,.vision .bundle,.vision .facts{scroll-margin-top:106px}
-.vision #lead .match{color:#00327d;margin-bottom:14px}
-.vision #lead .match a{text-decoration:underline}
-.vision #lead .match:empty{display:none}
 .vision #lead #question{min-height:80px}
 .vision #lead .error{color:#992813;display:block;margin-bottom:8px}
 .vision #lead .error:empty{display:none}
@@ -409,7 +406,6 @@
 .vision #configure{scroll-margin-top:106px}
 .vision #request .close{float:none;display:inline-flex;align-items:center;min-height:44px;padding:0 6px 0 0}
 .vision #request h2{line-height:1.2}
-.vision #request .match a{display:block;padding:10px 0}
 .vision #request #offer{font-size:16px;line-height:1.45;padding:12px;background:#eef5ff;margin:0 0 16px}
 .vision #result .reason{font-size:18px;line-height:1.45}
 .vision #result .qualification{background:#fff4db;color:#633f00;padding:12px;border-left:3px solid #b87300}

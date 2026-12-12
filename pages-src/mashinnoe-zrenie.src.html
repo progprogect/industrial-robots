@@ -178,7 +178,7 @@
 <section id="request" data-ym-block><a class="close" href="#top">Закрыть ×</a><h2>Запросить КП или консультацию</h2>
 <p>Сообщите модель или опишите задачу. Инженер проверит совместимость оборудования.</p><details id="summary" hidden><summary>Ваш подбор</summary><p id="kit"></p></details>
 <div id="custom-summary"></div><form id="lead" action="https://formspree.io/f/xaqllkqo" method="post"><input type="hidden" name="_subject" value="Заявка на камеры машинного зрения"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-<div id="variants" hidden><label>Какое предложение скачать?<select id="version" name="version"><option value="">Только камера или считыватель</option><option value="-kit">Типовой комплект</option></select></label><p id="offer"></p></div><label id="modelField">Артикул или вопрос (если есть)<input name="model" placeholder="Например, MV-GE502C"></label><div class="match" role="status"></div>
+<div id="variants" hidden><label>Какое предложение скачать?<select id="version" name="version"><option value="">Только камера или считыватель</option><option value="-kit">Типовой комплект</option></select></label><p id="offer"></p></div><label id="modelField">Артикул или вопрос (если есть)<input name="model" spellcheck="false" autocapitalize="off" placeholder="Например, MV-GE502C-T1V-C"></label>
 <label id="questionField" hidden><span>Что нужно проверить?</span><textarea id="question" name="question" rows="3"></textarea></label>
 <div class="row"><label>Телефон для связи *<input name="phone" type="tel" autocomplete="tel" aria-describedby="phoneError" required placeholder="+375 … или +7 …"><span id="phoneError" class="error" role="alert"></span></label><label id="emailField" hidden>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="Для ответа по почте"></label></div>
 <div class="row"><label>Связаться со мной<select name="channel"><option>По телефону</option><option>В Telegram</option><option>По электронной почте</option><option>В WhatsApp</option></select></label><label id="whenField" hidden>Имя пользователя в Telegram<input name="when" placeholder="@username"></label></div>
@@ -192,7 +192,7 @@
 
 
 <h2 id="tasks">Сравните камеры по задаче</h2>
-<p>Цены указаны за одно устройство. Откройте модель, чтобы сравнить характеристики и рассчитать комплект.</p><div class="tasks"><a class="option" href="{{VISION_PRODUCT_HREF}}inspection/"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/vision/inspection.png" alt="MindVision MV-GE502C-T1V-C" width="100" height="70"><div><strong>Контроль дефектов и сборки</strong><span>MindVision MV-GE502C-T1V-C</span></div><div class="numbers">5 Мп · цвет · <br>до 24 кадра/с</div><div class="mode">GigE · нужен ПК</div><div class="cost"><span>Минск ≈ 4 220 BYN</span><span>Москва ≈ 119 300 RUB</span></div><b aria-hidden="true">→</b></a><a class="option" href="{{VISION_PRODUCT_HREF}}codes/"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/vision/codes.png" alt="Hikrobot MV-ID2013EMI-05-WBP-U" width="100" height="70"><div><strong>Чтение Data Matrix и QR</strong><span>Hikrobot MV-ID2013EMI-05-WBP-U</span></div><div class="numbers">1,3 Мп · моно · <br>до 30 кодов/с</div><div class="mode">USB · встроенный свет</div><div class="cost"><span>Минск ≈ 1 920 BYN</span><span>Москва ≈ 48 800 RUB</span></div><b aria-hidden="true">→</b></a><a class="option" href="{{VISION_PRODUCT_HREF}}edge/"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/vision/edge.png" alt="MindVision MV-ITAE501GC-T-4G64G" width="100" height="70"><div><strong>Своё приложение внутри камеры</strong><span>MindVision MV-ITAE501GC-T-4G64G</span></div><div class="numbers">5 Мп · цвет · <br>до 40 кадров/с</div><div class="mode">Встроенный ПК</div><div class="cost"><span>Минск ≈ 10 980 BYN</span><span>Москва ≈ 304 000 RUB</span></div><b aria-hidden="true">→</b></a><a class="option" href="{{VISION_PRODUCT_HREF}}motion/"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/vision/motion.png" alt="MindVision MV-GE501GM" width="100" height="70"><div><strong>Съёмка деталей в движении</strong><span>MindVision MV-GE501GM</span></div><div class="numbers">5 Мп · моно · <br>до 24 кадра/с</div><div class="mode">GigE · нужен ПК</div><div class="cost"><span>Минск ≈ 5 490 BYN</span><span>Москва ≈ 154 100 RUB</span></div><b aria-hidden="true">→</b></a><a class="option" href="{{VISION_PRODUCT_HREF}}speed/"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/vision/speed.png" alt="MindVision MV-SUA134GM" width="100" height="70"><div><strong>Скоростная съёмка</strong><span>MindVision MV-SUA134GM</span></div><div class="numbers">1,3 Мп · моно · <br>до 212 кадров/с</div><div class="mode">USB 3.0 · нужен ПК</div><div class="cost"><span>Минск ≈ 4 650 BYN</span><span>Москва ≈ 131 300 RUB</span></div><b aria-hidden="true">→</b></a></div>
+<p>Цены указаны за одно устройство. Нужна другая модель MindVision или Hikrobot? <a href="#request" data-intent="sku">Поставим под заказ по любому артикулу.</a></p><div class="tasks"><a class="option" href="{{VISION_PRODUCT_HREF}}inspection/"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/vision/inspection.png" alt="MindVision MV-GE502C-T1V-C" width="100" height="70"><div><strong>Контроль дефектов и сборки</strong><span>MindVision MV-GE502C-T1V-C</span></div><div class="numbers">5 Мп · цвет · <br>до 24 кадра/с</div><div class="mode">GigE · нужен ПК</div><div class="cost"><span>Минск ≈ 4 220 BYN</span><span>Москва ≈ 119 300 RUB</span></div><b aria-hidden="true">→</b></a><a class="option" href="{{VISION_PRODUCT_HREF}}codes/"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/vision/codes.png" alt="Hikrobot MV-ID2013EMI-05-WBP-U" width="100" height="70"><div><strong>Чтение Data Matrix и QR</strong><span>Hikrobot MV-ID2013EMI-05-WBP-U</span></div><div class="numbers">1,3 Мп · моно · <br>до 30 кодов/с</div><div class="mode">USB · встроенный свет</div><div class="cost"><span>Минск ≈ 1 920 BYN</span><span>Москва ≈ 48 800 RUB</span></div><b aria-hidden="true">→</b></a><a class="option" href="{{VISION_PRODUCT_HREF}}edge/"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/vision/edge.png" alt="MindVision MV-ITAE501GC-T-4G64G" width="100" height="70"><div><strong>Своё приложение внутри камеры</strong><span>MindVision MV-ITAE501GC-T-4G64G</span></div><div class="numbers">5 Мп · цвет · <br>до 40 кадров/с</div><div class="mode">Встроенный ПК</div><div class="cost"><span>Минск ≈ 10 980 BYN</span><span>Москва ≈ 304 000 RUB</span></div><b aria-hidden="true">→</b></a><a class="option" href="{{VISION_PRODUCT_HREF}}motion/"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/vision/motion.png" alt="MindVision MV-GE501GM" width="100" height="70"><div><strong>Съёмка деталей в движении</strong><span>MindVision MV-GE501GM</span></div><div class="numbers">5 Мп · моно · <br>до 24 кадра/с</div><div class="mode">GigE · нужен ПК</div><div class="cost"><span>Минск ≈ 5 490 BYN</span><span>Москва ≈ 154 100 RUB</span></div><b aria-hidden="true">→</b></a><a class="option" href="{{VISION_PRODUCT_HREF}}speed/"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/vision/speed.png" alt="MindVision MV-SUA134GM" width="100" height="70"><div><strong>Скоростная съёмка</strong><span>MindVision MV-SUA134GM</span></div><div class="numbers">1,3 Мп · моно · <br>до 212 кадров/с</div><div class="mode">USB 3.0 · нужен ПК</div><div class="cost"><span>Минск ≈ 4 650 BYN</span><span>Москва ≈ 131 300 RUB</span></div><b aria-hidden="true">→</b></a></div>
 <section id="compare" class="proof choice">
 <h2>Hikrobot или MindVision?</h2>
 <p>Для чтения кода на этикетке подойдёт считыватель Hikrobot. Если нужно ещё и заметить перекос этикетки, понадобится анализ изображения. Программу для этого можно запустить на вашем ПК или внутри камеры MindVision ITAE.</p>
@@ -409,7 +409,6 @@ function intent(value){
  if(lastQuestion){notesByPurpose[lastQuestion]=question.value;modelsByPurpose[lastQuestion]=modelField.value}
  modelField.value=modelsByPurpose[value]||''
  modelField.required=value==='sku'
- modelField.oninput()
  lastQuestion=value
  question.value=notesByPurpose[value]||''
  purpose=value
@@ -418,14 +417,13 @@ function intent(value){
  question.disabled=q('#questionField').hidden
  question.placeholder=value==='system'?'Например, 40 коробок в минуту. Если клапан открыт, остановить линию.':''
  if(value==='system'&&!question.value)question.value=wizard.elements.detail.value
- q('#modelField').firstChild.textContent=value==='sku'?'Артикул или модель *':'Артикул или вопрос (если есть)'
+ q('#modelField').firstChild.textContent=value==='sku'?'Полный артикул *':'Артикул или вопрос (если есть)'
  q('#modelField').hidden=value==='system'||(value==='consult'&&!!active)||!!selectedQuote
  modelField.disabled=q('#modelField').hidden
- q('.match').hidden=modelField.disabled
  q('#callback').dataset.default=({system:'Запросить оценку',check:'Проверить комплект',sku:'Запросить цену и срок'})[value]||'Заказать звонок'
  if(special){
  q('#request h2').textContent=({sku:'Цена и срок по артикулу',system:'Оценить внедрение',check:'Проверить комплект'})[value]
- q('#request h2 + p').textContent=({sku:'Укажите модель. Для точного расчёта добавьте город и количество.',check:'Перечислите, что уже есть. Сверим оптику, свет, питание и подключение к вашему компьютеру.',system:'Опишите задачу. Инженер уточнит, можно ли её решить, и отдельно оценит оборудование и работы.'})[value]
+ q('#request h2 + p').textContent=({sku:'Поставим под заказ камеры MindVision и Hikrobot по любому артикулу, даже если модели нет на сайте. Укажите полную маркировку с этикетки, включая буквы после дефиса. Уточним цену и срок поставки.',check:'Перечислите, что уже есть. Сверим оптику, свет, питание и подключение к вашему компьютеру.',system:'Опишите задачу. Инженер уточнит, можно ли её решить, и отдельно оценит оборудование и работы.'})[value]
  q('#questionField span').textContent=value==='system'?'Что нужно увидеть на линии?':'Какие компоненты уже есть?'
  }
  q('#version').disabled=special||!active
@@ -435,19 +433,6 @@ function intent(value){
  q('#summary').hidden=!fromQuiz||special||!q('#kit').textContent||active!==pick(answers).slug
  q('#msg').textContent=''
  channel.onchange()
-}
-modelField.oninput=()=>{
- let key=modelField.value.toLowerCase().replace(/[^a-z0-9]/g,''),box=q('.match')
- box.replaceChildren()
- if(key.length<5)return
- let entries=Object.entries(catalog).filter(([,v])=>v[0].toLowerCase().replace(/[^a-z0-9]/g,'').includes(key))
- if(!entries.length){box.textContent='Модели нет в подборке. Уточним возможность поставки по артикулу.';return}
- for(const entry of entries){
- let a=document.createElement('a')
- a.href='{{VISION_PRODUCT_HREF}}MODEL/'.replace('MODEL',entry[0])+location.search
- a.textContent=entry[1][0]+' — '+entry[1][1]+' · Открыть'
- box.append(a)
- }
 }
 phoneInput.oninput=()=>{phoneInput.removeAttribute('aria-invalid');q('#phoneError').textContent=''}
 document.addEventListener('click',e=>{
