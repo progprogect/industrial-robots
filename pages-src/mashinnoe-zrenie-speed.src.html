@@ -138,7 +138,7 @@
 <div id="result" hidden></div></section>
 <section id="request" data-ym-block><a class="close" href="#top">Закрыть ×</a><h2>Запросить КП или консультацию</h2>
 <p>Сообщите модель или опишите задачу. Инженер проверит совместимость оборудования.</p><details id="summary" hidden><summary>Ваш подбор</summary><p id="kit"></p></details>
-<form id="lead" action="https://formspree.io/f/xaqllkqo" method="post"><input type="hidden" name="_subject" value="Заявка на камеры машинного зрения"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+<div id="custom-summary"></div><form id="lead" action="https://formspree.io/f/xaqllkqo" method="post"><input type="hidden" name="_subject" value="Заявка на камеры машинного зрения"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
 <label id="modelField">Артикул или вопрос (если есть)<input name="model" placeholder="Например, MV-GE502C"></label><div class="match" role="status"></div>
 <label id="questionField" hidden><span>Что нужно проверить?</span><textarea id="question" name="question" rows="3"></textarea></label>
 <div class="row"><label>Телефон для связи *<input name="phone" type="tel" autocomplete="tel" aria-describedby="phoneError" required placeholder="+375 … или +7 …"><span id="phoneError" class="error" role="alert"></span></label><label id="emailField" hidden>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="Для ответа по почте"></label></div>
@@ -153,12 +153,16 @@
 
 
  <div class="jump"><a href="#bundle">Цена комплекта</a><a href="#facts">Характеристики</a><a href="#integration">Внедрение</a><a href="#request" data-intent="check">Проверить совместимость</a></div>
- <section class="bundle" id="bundle"><h2>Что входит в типовой комплект</h2><p>Запись работы механизма на стенде. Для записи нужен компьютер заказчика с USB 3.0 и быстрым накопителем. Проверим яркость имеющегося света при короткой выдержке.</p><ul><li>MindVision MV-SUA134GM</li><li>Объектив MindVision MV-LD-16-10M-JT05, 16 мм</li></ul><div class="cost"><span>Минск ≈ 5 010 BYN</span><span>Москва ≈ 141 100 RUB</span></div><p>Цена за комплект с доставкой. Уточним стоимость по городу и количеству. Монтаж и программирование рассчитываются отдельно.</p><a class="btn" href="#request" data-bundle>Скачать КП на комплект</a></section>
- <section class="demo"><h2>Пример задачи</h2><div class="scene"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/images/vision/hero-camera-conveyor.webp" alt="Запись сбоя подачи за 50 мс"><div><h3>Запись сбоя подачи за 50 мс</h3><p>При 24 кадрах/с за 50 мс получится 1–2 кадра. При 212 кадрах/с — 10–11. Этого может хватить, чтобы увидеть момент заедания механизма.</p></div></div><small>Иллюстрация задачи. Результат проверим на ваших образцах.</small></section>
+ <section class="bundle" id="bundle"><h2>Что входит в типовой комплект</h2><p>Запись работы механизма на стенде. Для записи нужен компьютер заказчика с USB 3.0 и быстрым накопителем. Проверим яркость имеющегося света при короткой выдержке.</p><ul><li>MindVision MV-SUA134GM</li><li>Объектив MindVision MV-LD-16-10M-JT05, 16 мм</li></ul><div class="cost"><span>Минск ≈ 5 010 BYN</span><span>Москва ≈ 141 100 RUB</span></div><p>Цена за комплект с доставкой. Уточним стоимость по городу и количеству. Монтаж и программирование рассчитываются отдельно.</p><a class="btn" href="#request" data-bundle>Скачать КП на комплект</a><details id="configure"><summary>Изменить состав и пересчитать цену</summary></details></section>
+ <section class="demo"><h2>Пример задачи</h2><div class="scene"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/images/vision/hero-camera-conveyor.webp" alt="Запись сбоя подачи за 50 мс"><div><h3>Запись сбоя подачи за 50 мс</h3><p>При 24 кадрах/с за 50 мс получится 1–2 кадра. При 212 кадрах/с — 10–11. Этого может хватить, чтобы увидеть момент заедания механизма.</p></div></div><div class="timing"><label for="duration">Сколько длится событие? <output id="ms" for="duration"></output></label><input id="duration" type="range" min="5" max="250" step="5" value="50">
+ <div>При 24 кадрах/с количество снимков — <b id="count24"></b></div><div class="track"><div id="bar24"></div></div>
+ <div>При 212 кадрах/с количество снимков — <b id="count212"></b></div><div class="track"><div id="bar212"></div></div>
+ <small>Расчёт для непрерывной записи без потерь. Число кадров зависит от того, когда событие началось между двумя снимками.</small></div><small>Иллюстрация задачи. Результат проверим на ваших образцах.</small></section>
  <section class="facts" id="facts"><h2>Характеристики MindVision MV-SUA134GM</h2><table><tr><th scope="row">Матрица</th><td>Монохромная CMOS 1/2″, пиксель 4,8 × 4,8 мкм</td></tr><tr><th scope="row">Разрешение и частота</th><td>1280 × 1024 пикселя (1,3 Мп), до 212 кадров/с при полном кадре</td></tr><tr><th scope="row">Экспозиция</th><td>Одновременная для всего кадра, выдержка от 0,0045 до 584,4 мс</td></tr><tr><th scope="row">Динамический диапазон</th><td>60 дБ, отношение сигнал/шум 41 дБ</td></tr><tr><th scope="row">Формат и поток данных</th><td>Монохромный, 8 бит. При 212 кадрах/с около 278 МБ/с без сжатия</td></tr><tr><th scope="row">Буфер кадров</th><td>128 МБ</td></tr><tr><th scope="row">Интерфейс и стандарты</th><td>USB 3.0 Type-B, USB3 Vision 1.0, GenICam</td></tr><tr><th scope="row">Входы и выходы</th><td>Изолированные вход и выход, 1 неизолированная линия ввода-вывода</td></tr><tr><th scope="row">Крепление объектива</th><td>C/CS-mount с переходным кольцом</td></tr><tr><th scope="row">Питание и температура</th><td>5 В, рабочая температура от 0 до +50 °C</td></tr><tr><th scope="row">Габариты и масса</th><td>29 × 29 × 32,7 мм без крепления объектива и разъёмов, менее 75 г</td></tr></table><a href="https://www.mindvision.com.cn/mv-sua134gm/">Страница производителя ↗</a></section>
  <section class="proof" id="integration">
 <h2>Сколько стоит внедрение на линии?</h2>
 <p>Цена камеры или комплекта включает доставку. Программу, монтаж и подключение к станку рассчитаем отдельно. Для оценки достаточно описать задачу, скорость линии и нужный результат.</p>
+<details><summary>Что подтвердим перед заказом?</summary><p>Уточним наличие нужного исполнения, срок доставки до вашего города и конечную цену партии. В договоре укажем комплектацию, гарантийный срок на каждое изделие и порядок обращения при неисправности. Для поставки подготовим счёт и сопроводительные документы.</p></details>
 <details><summary>Как проверим результат до оплаты работ?</summary><p>На примерах годных и бракованных изделий согласуем, какие дефекты нужно находить, сколько ложных срабатываний допустимо и за какое время система должна принять решение. Закрепим критерии в договоре. Работы можно оплатить после приёмки. Условия оплаты оборудования согласуем отдельно.</p></details>
 <details><summary>Можно ли запустить свою программу?</summary><p>В MindVision ITAE можно установить приложение на встроенный компьютер. Для обычных камер GE и SUA программу запускают на внешнем компьютере. Если на линии уже установлен Hikrobot, сверим интерфейс и совместимость с вашим ПО до замены.</p></details>
 <a class="case" href="https://promroboty.by/keysy/opticheskaya-sortirovka/"><img src="{{SITE_ROOT_PREFIX}}/assets/images/products/photoseparator/gallery-sorting-installation.webp" alt="Установка оптической сортировки" loading="lazy"><span><strong>Как мы разработали систему оптической сортировки ↗</strong>Посмотрите установку, для которой наша команда разработала камеру, алгоритмы распознавания и плату управления.</span></a>
@@ -168,7 +172,7 @@
 ;(()=>{
 if(location.hash==='#contacts'||location.hash==='#how')location.replace(location.hash==='#contacts'?'#request':'#quiz')
 
-const catalog={"inspection": ["MindVision MV-GE502C-T1V-C", "Минск ≈ 4 220 BYN · Москва ≈ 119 300 RUB", "Проверка матовых деталей на неподвижном столе", "Объектив MindVision MV-LD-16-10M-JT05, 16 мм, Кольцевая подсветка MV-RIR130-W, белая, 24 В, Контроллер освещения MV_SDT24120_4CH", "Минск ≈ 7 300 BYN · Москва ≈ 203 000 RUB"], "codes": ["Hikrobot MV-ID2013EMI-05-WBP-U", "Минск ≈ 1 920 BYN · Москва ≈ 48 800 RUB", "Чтение этикеток на рабочем столе", "Шарнирный держатель со струбциной типа SmallRig 4862, Переходная пластина для считывателя", "Минск ≈ 2 200 BYN · Москва ≈ 56 100 RUB"], "edge": ["MindVision MV-ITAE501GC-T-4G64G", "Минск ≈ 10 980 BYN · Москва ≈ 304 000 RUB", "Запуск программы заказчика на станке", "Объектив MindVision MV-LD-12-10M-B, 12 мм", "Минск ≈ 11 450 BYN · Москва ≈ 316 700 RUB"], "motion": ["MindVision MV-GE501GM", "Минск ≈ 5 490 BYN · Москва ≈ 154 100 RUB", "Съёмка плоских деталей на освещённой ленте", "Объектив MindVision MV-LD-16-10M-JT05, 16 мм", "Минск ≈ 5 850 BYN · Москва ≈ 163 900 RUB"], "speed": ["MindVision MV-SUA134GM", "Минск ≈ 4 650 BYN · Москва ≈ 131 300 RUB", "Запись работы механизма на стенде", "Объектив MindVision MV-LD-16-10M-JT05, 16 мм", "Минск ≈ 5 010 BYN · Москва ≈ 141 100 RUB"]},initial='speed',endpoint=document.getElementById('lead').action,q=s=>document.querySelector(s),wizard=q('#wizard'),lead=q('#lead'),fields=[...wizard.querySelectorAll('fieldset')],channel=lead.elements.channel
+const catalog={"inspection": ["MindVision MV-GE502C-T1V-C", "Минск ≈ 4 220 BYN · Москва ≈ 119 300 RUB", "Проверка матовых деталей на неподвижном столе", "Объектив MindVision MV-LD-16-10M-JT05, 16 мм, Кольцевая подсветка MV-RIR130-W, белая, 24 В, Контроллер освещения MV_SDT24120_4CH", "Минск ≈ 7 300 BYN · Москва ≈ 203 000 RUB", [["MindVision MV-GE502C-T1V-C", 4220, 119300], ["Объектив MindVision MV-LD-16-10M-JT05, 16 мм", 360, 9800], ["Кольцевая подсветка MV-RIR130-W, белая, 24 В", 1200, 32600], ["Контроллер освещения MV_SDT24120_4CH", 1520, 41300]]], "codes": ["Hikrobot MV-ID2013EMI-05-WBP-U", "Минск ≈ 1 920 BYN · Москва ≈ 48 800 RUB", "Чтение этикеток на рабочем столе", "Шарнирный держатель со струбциной типа SmallRig 4862, Переходная пластина для считывателя", "Минск ≈ 2 200 BYN · Москва ≈ 56 100 RUB", [["Hikrobot MV-ID2013EMI-05-WBP-U", 1920, 48800], ["Шарнирный держатель со струбциной типа SmallRig 4862", 210, 5600], ["Переходная пластина для считывателя", 70, 1700]]], "edge": ["MindVision MV-ITAE501GC-T-4G64G", "Минск ≈ 10 980 BYN · Москва ≈ 304 000 RUB", "Запуск программы заказчика на станке", "Объектив MindVision MV-LD-12-10M-B, 12 мм", "Минск ≈ 11 450 BYN · Москва ≈ 316 700 RUB", [["MindVision MV-ITAE501GC-T-4G64G", 10980, 304000], ["Объектив MindVision MV-LD-12-10M-B, 12 мм", 470, 12700]]], "motion": ["MindVision MV-GE501GM", "Минск ≈ 5 490 BYN · Москва ≈ 154 100 RUB", "Съёмка плоских деталей на освещённой ленте", "Объектив MindVision MV-LD-16-10M-JT05, 16 мм", "Минск ≈ 5 850 BYN · Москва ≈ 163 900 RUB", [["MindVision MV-GE501GM", 5490, 154100], ["Объектив MindVision MV-LD-16-10M-JT05, 16 мм", 360, 9800]]], "speed": ["MindVision MV-SUA134GM", "Минск ≈ 4 650 BYN · Москва ≈ 131 300 RUB", "Запись работы механизма на стенде", "Объектив MindVision MV-LD-16-10M-JT05, 16 мм", "Минск ≈ 5 010 BYN · Москва ≈ 141 100 RUB", [["MindVision MV-SUA134GM", 4650, 131300], ["Объектив MindVision MV-LD-16-10M-JT05, 16 мм", 360, 9800]]]},initial='speed',endpoint=document.getElementById('lead').action,q=s=>document.querySelector(s),wizard=q('#wizard'),lead=q('#lead'),fields=[...wizard.querySelectorAll('fieldset')],channel=lead.elements.channel
 let step=0,active=initial,answers={},busy=false
 window.cameraEvents=[]
 for(const link of document.querySelectorAll('a.option, a[href="{{VISION_PRODUCT_HREF}}"]')){
@@ -192,6 +196,105 @@ function offer(slug){
  q('#version').onchange=()=>{q('#offer').textContent=!slug?'':q('#version').value?catalog[slug][0]+'. В набор также входят '+catalog[slug][3]+'. '+catalog[slug][4]:catalog[slug][0]+'. '+catalog[slug][1]}
  q('#version').onchange()
 }
+let selectedQuote=null
+function focusEstimate(key,a){
+ const width={inspection:5.7024,motion:8.4456,edge:8.4456,speed:6.144}[key]
+ if(!width||!(+a.width>0&&+a.dist>0))return null
+ return width*a.dist/(+a.width+width)
+}
+function makeEstimate(key,answers,host){
+ const lines=catalog[key][5]
+ const accessory=(name)=>name.includes('Объектив')?'lens':name.includes('подсветка')||name.includes('Контроллер')?'light':'mount'
+ const focus=focusEstimate(key,answers)
+ const nominal=key==='edge'?12:16
+ const lensMismatch=focus!==null&&Math.abs(focus-nominal)>nominal*0.125
+ const enabled=(kind)=>kind==='mount'?answers.mount!=='have':kind==='light'?!answers.light&&!['shape','gloss'].includes(answers.surface):!answers.lens&&!lensMismatch
+ const fmt=n=>n.toLocaleString('ru-RU')
+ const prices=(by,ru)=>fmt(by)+' BYN / '+fmt(ru)+' RUB'
+ const choice=document.createElement('div')
+ choice.className='estimate'
+ choice.innerHTML='<h3>Стоимость выбранного оборудования</h3><p>Одна камера с доставкой. Снимите отметки с позиций, которые у вас уже есть.</p>'
+ if(lensMismatch){
+ const warning=document.createElement('p')
+ warning.textContent='Для заданного поля ориентир по фокусному расстоянию — '+focus.toFixed(1)+' мм. Объектив '+nominal+' мм из типового набора исключён из расчёта. Уточним оптику и стоимость отдельно.'
+ choice.append(warning)
+ }
+ const options=lines.map(([name,by,ru],index)=>{
+  const label=document.createElement('label')
+  const box=document.createElement('input')
+  box.type='checkbox'
+  box.checked=!index||enabled(accessory(name))
+  box.disabled=!index||(lensMismatch&&accessory(name)==='lens')
+  box.dataset.kind=index?accessory(name):'device'
+  const text=document.createElement('span')
+  text.textContent=name
+  const cost=document.createElement('small')
+  cost.textContent=prices(by,ru)
+  text.append(cost)
+  label.append(box,text);choice.append(label)
+  return box
+ })
+ const result=document.createElement('div')
+ result.setAttribute('aria-live','polite')
+ const info=document.createElement('p')
+ const ask=document.createElement('a')
+ ask.className='btn';ask.href='#request';ask.textContent='Уточнить цену выбранного набора'
+ ask.dataset.custom='1'
+ choice.append(result,info,ask)
+ const missing=document.createElement('p')
+ missing.className='estimate-note'
+ choice.insertBefore(missing,ask)
+ function update(){
+  let by=0,ru=0,items=[]
+  options.forEach((b,i)=>{if(b.checked){by+=lines[i][1];ru+=lines[i][2];items.push(lines[i][0])}})
+  let total='Минск ≈ '+fmt(by)+' BYN · Москва ≈ '+fmt(ru)+' RUB'
+  result.textContent=total
+  const separate=[]
+  if(key!=='codes'){
+   if(!answers.pc&&key!=='edge')separate.push('компьютер')
+   if(!answers.light&&!options.some(o=>o.checked&&o.dataset.kind==='light'))separate.push('подсветку')
+   if(!answers.lens&&!options.some(o=>o.checked&&o.dataset.kind==='lens'))separate.push('совместимый объектив')
+  }
+  if(answers.mount!=='have'&&!options.some(o=>o.checked&&o.dataset.kind==='mount'))separate.push('крепление')
+  info.textContent=(separate.length?'Если нужно, отдельно подберём и рассчитаем '+separate.join(', ')+'. ':'')+'Монтаж и программирование в сумму не входят.'
+  missing.textContent=options.every(o=>o.checked)?'Состав совпадает с типовым КП.':'В типовом PDF состав фиксирован. Запросите расчёт, чтобы получить предложение на выбранные позиции.'
+  host.selection={key,total,items,details:info.textContent,source:host.id==='result'?'quiz':'card'}
+ }
+ options.forEach(box=>box.onchange=()=>{
+  if(key==='inspection'&&box.dataset.kind==='light'&&box.checked&&box===options[3]&&!options[2].checked)options[2].checked=true
+  if(key==='inspection'&&!options[2].checked)options[3].checked=false
+  update()
+  track('kit_change',{camera:key,count:host.selection.items.length})
+ })
+ update()
+ host.append(choice)
+}
+function initEstimate(){
+ const block=q('#configure')
+ if(block&&initial)makeEstimate(initial,{},block)
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initEstimate)
+else initEstimate()
+
+function setupFrameCount(){
+ const range=q('#duration')
+ if(!range)return
+ const update=()=>{
+  const ms=Number(range.value)
+  q('#ms').textContent=ms+' мс'
+  for(const fps of [24,212]){
+   const count=ms*fps/1000
+   const label=Math.floor(count)===Math.ceil(count)?String(count):Math.floor(count)+'–'+Math.ceil(count)
+   q('#count'+fps).textContent=label
+   q('#bar'+fps).style.width=(count/53*100)+'%'
+  }
+ }
+ range.oninput=update
+ update()
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupFrameCount)
+else setupFrameCount()
+
 let purpose='consult',lastQuestion='',notesByPurpose={}
 const modelField=lead.elements.model,question=q('#question'),phoneInput=lead.elements.phone
 function intent(value){
@@ -213,6 +316,7 @@ function intent(value){
  q('#request h2 + p').textContent=({sku:'Укажите модель. Для точного расчёта добавьте город и количество.',check:'Перечислите, что уже есть. Сверим оптику, свет, питание и подключение к вашему компьютеру.',system:'Опишите задачу. Инженер уточнит, можно ли её решить, и отдельно оценит оборудование и работы.'})[value]
  q('#questionField span').textContent=value==='system'?'Что нужно увидеть на линии?':'Какие компоненты уже есть?'
  }
+ q('#version').disabled=special||!active
  q('#variants').hidden=special||!active
  q('#download').hidden=special||!active
  q('#download').disabled=special||!active
@@ -235,6 +339,8 @@ phoneInput.oninput=()=>{phoneInput.removeAttribute('aria-invalid');q('#phoneErro
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href="#request"]')
  if(!a)return
+ selectedQuote=a.hasAttribute('data-custom')?a.closest('#configure,#result').selection:null
+ q('#custom-summary').textContent=''
  if(a.closest('#result')){
  const selected=pick(answers)
  offer(selected.slug)
@@ -243,7 +349,14 @@ document.addEventListener('click',e=>{
  q('#version').value=a.hasAttribute('data-bundle')?'-kit':''
  q('#version').onchange()
  }else if(active){q('#request h2').textContent='Получить предложение';q('#request h2 + p').textContent='Для скачивания укажите телефон.'}
- intent(a.dataset.intent||'consult')
+ intent(selectedQuote?'check':a.dataset.intent||'consult')
+ if(selectedQuote){
+ q('#custom-summary').textContent=selectedQuote.items.join('\n')+'\n'+selectedQuote.total+'\n'+selectedQuote.details
+ q('#request h2').textContent='Запросить расчёт набора'
+ q('#version').disabled=true
+ q('#request h2 + p').textContent='Состав уже внесён в заявку. Проверим совместимость и уточним цену с доставкой.'
+ q('#questionField span').textContent='Что ещё учесть при подборе?'
+ }
  track('request_open',{purpose})
 })
 function zoom(){
@@ -289,12 +402,11 @@ function pick(a){
  parts.push(slug?'Объектив и белая подсветка встроены. Дополнительная оптика не нужна.':'Проверим оптику и свет на вашей этикетке, включая размер самого мелкого элемента.')
  parts.push('Для передачи результата проверим принимающее устройство и программу. Отдельный ПК для распознавания не требуется.')
  }else if(a.task!=='other'){
- const w={inspection:5.7024,motion:8.4456,edge:8.4456}[slug]
+ const f=focusEstimate(slug,a)
  let lens='Фокусное расстояние уточним по ширине кадра, дистанции и размеру сенсора.'
- if(w&&+a.width&&+a.dist){
- let f=w*a.dist/(+a.width+w)
+ if(f!==null){
  lens='Расчётное фокусное расстояние около '+f.toFixed(1)+' мм для заданной ширины кадра. Проверим высоту поля, рабочую дистанцию и искажения.'
- if(f>=14&&f<=18&&!a.lens)lens+=' Кандидат — MindVision MV-LD-16-10M-JT05, 16 мм. Проверим границы кадра.'
+ if(f>=14&&f<=18&&!a.lens&&slug!=='edge')lens+=' Кандидат — MindVision MV-LD-16-10M-JT05, 16 мм. Проверим границы кадра.'
  }
  parts.push((a.lens?'Ваш объектив — сверим крепление и размер сенсора. ':'Объектив нужен для формирования изображения. ')+lens)
  parts.push(a.light?'Проверим имеющийся свет на бликах и мерцании при рабочей выдержке.':({shape:'Контровой свет выделит силуэт.',gloss:'Рассеянный купольный свет уменьшит яркие отражения.',color:'Белый стабильный свет и баланс белого помогут сравнивать цвет.',matte:'Кольцевой свет MindVision MV-RIR130-W рассмотрим для равномерного освещения небольшой зоны.'}[a.surface]||'Подберём направленный или рассеянный свет по образцу, чтобы стабилизировать контраст.'))
@@ -313,7 +425,12 @@ wizard.onsubmit=e=>{
  let {slug,parts,note}=pick(answers)
  show(4);offer(slug)
  let title=slug?'Предварительный комплект':'Нужна проверка инженера'
- q('#result').innerHTML='<h2>'+title+'</h2><ul>'+[...note,...parts].map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(slug?'<b>Цена устройства с доставкой. '+catalog[slug][1]+'</b>':'')+(slug?'<p>Типовой комплект с доставкой. '+catalog[slug][4]+'. Состав может отличаться от вашего подбора. Монтаж и ПО рассчитаем отдельно.</p>':'<p>Передадим ответы инженеру для оценки.</p>')+'<a class="btn" href="#request">'+(slug?'Получить КП или консультацию':'Обсудить с инженером')+'</a> <button class="soft" type="button" id="printkit">Распечатать подбор</button> <button class="soft" type="button" id="reset">Начать заново</button>'
+ q('#result').innerHTML='<h2>'+title+'</h2><ul>'+[...note,...parts].map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(slug?'':'<p>Передадим ответы инженеру для оценки.</p>')+'<a class="btn" href="#request">'+(slug?'Скачать типовое КП':'Обсудить с инженером')+'</a> <button class="soft" type="button" id="printkit">Распечатать подбор</button> <button class="soft" type="button" id="reset">Начать заново</button>'
+ if(slug){
+  const host=q('#result')
+  makeEstimate(slug,answers,host)
+  host.insertBefore(host.querySelector('.estimate'),host.querySelector('ul'))
+ }
  q('#printkit').onclick=()=>{document.querySelector('.vision').classList.add('printkit');window.print();document.querySelector('.vision').classList.remove('printkit')}
  q('#reset').onclick=()=>{wizard.reset();show(0);q('#quiz').scrollIntoView()}
  q('#summary').hidden=false;q('#kit').textContent=[...note,...parts].join('\n')
@@ -330,8 +447,9 @@ lead.onsubmit=async e=>{
  if(!/^([+]?375[0-9]{9}|[+]?7[0-9]{10})$/.test(phone.value.replace(/[ ()-]/g,''))){phone.setAttribute('aria-invalid','true');q('#phoneError').textContent='Введите номер с кодом +375 и девятью цифрами или +7 и десятью цифрами.';phone.focus();return}
  if(kind==='pdf'&&!slug)return
  const data=new FormData(lead)
+ if(selectedQuote)data.set('selection',q('#custom-summary').textContent)
  for(const key of ['utm_source','utm_medium','utm_campaign','utm_content']){let val=new URLSearchParams(location.search).get(key);if(val)data.set(key,val.slice(0,100))}
- data.set('purpose',purpose);data.set('intent',kind);data.set('product',catalog[slug]?.[0]||'Подбор');data.set('answers',JSON.stringify(purpose==='consult'&&!q('#summary').hidden?answers:{}));data.set('kit',purpose==='consult'&&!q('#summary').hidden?q('#kit').textContent:'')
+ data.set('purpose',purpose);data.set('intent',kind);data.set('product',catalog[slug]?.[0]||'Подбор');data.set('answers',JSON.stringify((purpose==='consult'&&!q('#summary').hidden)||selectedQuote?.source==='quiz'?answers:{}));data.set('kit',purpose==='consult'&&!q('#summary').hidden?q('#kit').textContent:'')
  busy=true;lead.querySelectorAll('button').forEach(b=>b.disabled=true);msg.textContent='Проверяем заявку…'
  try{
  {

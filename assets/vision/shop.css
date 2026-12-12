@@ -250,6 +250,27 @@
 .vision .item .cost{margin:8px 0 2px;gap:2px 12px}
 .vision .item .subcta{margin-top:8px}
 }
+.vision #configure summary{cursor:pointer;min-height:44px;font-weight:600;color:#00327d}
+.vision .estimate{background:#f2f6fc;padding:18px;margin:12px 0}
+.vision .estimate h3{margin:0;font-size:20px;line-height:1.25}
+.vision .estimate label{display:flex;gap:12px;align-items:center;min-height:54px;padding:10px 0;border-bottom:1px solid #c6d1de;font-weight:500;cursor:pointer}
+.vision .estimate input[type=checkbox]{width:21px;height:21px;min-height:21px;flex-shrink:0;margin:0;accent-color:#00327d}
+.vision .estimate small{display:block;color:#334e6b;font-size:14px;letter-spacing:0;font-weight:400}
+.vision .estimate div[aria-live]{font-size:18px;font-weight:700;color:#00327d;margin-top:16px}
+.vision .estimate p,.vision .estimate-note{font-size:15px}
+.vision #custom-summary{background:#eef4fc;padding:12px;white-space:pre-line}
+.vision #custom-summary:empty{display:none}
+@media (max-width:600px){.vision .estimate{margin:10px -8px;padding:12px}
+.vision .estimate .btn{letter-spacing:.04em}
+}
+@media  print{.vision .estimate a,.vision .estimate-note{display:none!important}
+.vision .estimate label:has(input:not(:checked)){display:none!important}
+}
+.vision .timing{background:#f1f5fb;padding:16px;margin:18px 0}
+.vision .timing input[type=range]{width:100%;accent-color:#00327d;cursor:pointer}
+.vision .timing .track{height:10px;background:#d7e1ef;margin:6px 0 14px}
+.vision .timing .track div{height:100%;background:#0047ab}
+.vision .timing output{color:#00327d}
 
 body:has(.vision)>a.fixed{display:none!important}
 .vision .item h1{margin-top:0}
