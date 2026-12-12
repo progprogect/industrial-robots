@@ -416,6 +416,24 @@
 @media (max-width:600px){.vision #request .contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .vision #request .contact a:first-child,.vision #request .contact a:last-child{grid-column:1/-1}
 }
+.vision #bundle .part-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;list-style:none;margin:20px 0 24px}
+.vision #bundle .part-list li{display:flex;gap:14px;align-items:flex-start;border:1px solid #d6e0ef;border-radius:12px;background:white;padding:18px;margin:0}
+.vision #bundle .part-icon{display:grid;place-items:center;width:60px;height:60px;flex-shrink:0;border-radius:10px;background:#eef5ff;color:#003d96}
+.vision #bundle .part-icon svg{width:37px;height:37px}
+.vision #bundle .part-icon img{width:100%;height:100%;object-fit:contain;background:white}
+.vision #bundle .part-list h3{font-size:18px;line-height:1.28;margin:0;color:#142942;font-weight:700}
+.vision #bundle .part-list span{font-size:14px;line-height:1.4;color:#345378;overflow-wrap:anywhere;display:block;margin-top:4px}
+.vision #bundle .part-list p{font-size:16px;line-height:1.45;margin:8px 0 0}
+.vision .defect-grid .pair-key{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:14px;font-weight:600;line-height:1.4;padding-bottom:10px;background:#eff5fc;color:#204c47;border-radius:0 0 8px 8px}
+.vision .defect-grid .pair-key span:last-child{color:#a53614}
+.vision .defect-grid svg{border-radius:8px 8px 0 0}
+@media (max-width:800px){.vision #bundle .part-list{grid-template-columns:1fr;gap:10px;margin:16px 0}
+.vision #bundle .part-list li{gap:12px;padding:14px}
+.vision #bundle .part-icon{width:44px;height:44px}
+.vision #bundle .part-icon svg{width:30px;height:30px}
+.vision #bundle .part-list h3{font-size:17px}
+}
+.vision #bundle .kit-freight{font-size:15px;line-height:1.45;color:#465970;margin:4px 0 20px}
 
 html:has(.vision #quiz[open]){overflow:hidden}
 body:has(.vision)>a.fixed{display:none!important}
