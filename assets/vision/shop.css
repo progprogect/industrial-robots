@@ -322,6 +322,21 @@
 @media (max-width:760px){.vision article.hero .focus-card p{margin:8px 0}
 .vision .destinations{font-size:12px}
 }
+.vision .pack-example{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(16px,3vw,40px);align-items:center;margin:20px 0;background:white;border:1px solid #d5dfeb;border-radius:16px;padding:clamp(16px,2.4vw,32px)}
+.vision .pack-example h3{margin:0;font-size:clamp(21px,2vw,27px);line-height:1.2}
+.vision .pack-example .pack-price{color:#00327d;font:bold clamp(26px,3vw,36px)/1.2 Inter,Arial,sans-serif;margin:12px 0}
+.vision .pack-price span{display:inline-block;font-size:16px;font-weight:500}
+.vision .pack-example p:last-child{margin-bottom:0}
+.vision .pack-example .pack-photo{margin:0;position:static;width:100%;display:block}
+.vision .pack-example img{width:100%;height:auto;border-radius:10px}
+.vision .pack-example .pack-caption{font-size:14px;color:#465970;margin-top:8px}
+.vision .pack-checks ul{list-style:disc;padding-left:22px}
+.vision .pack-checks li{margin:12px 0;max-width:72ch}
+.vision .proof>.btn{margin-bottom:22px}
+.vision .jump a{min-height:44px}
+@media (max-width:760px){.vision .pack-example{grid-template-columns:1fr}
+.vision .jump a{display:flex;align-items:center}
+}
 
 body:has(.vision)>a.fixed{display:none!important}
 .vision .item h1{margin-top:0}
