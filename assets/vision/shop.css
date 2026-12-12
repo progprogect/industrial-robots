@@ -337,6 +337,12 @@
 @media (max-width:760px){.vision .pack-example{grid-template-columns:1fr}
 .vision .jump a{display:flex;align-items:center}
 }
+.vision .choice a{color:#00327d;text-decoration:underline;text-underline-offset:3px}
+.vision .choice details p{max-width:76ch}
+.vision .choice details[open]{padding-bottom:14px}
+.vision .choice summary{min-height:44px}
+.vision #compare{scroll-margin-top:96px}
+.vision .module-example img{max-height:340px;object-fit:contain;background:#eef3f8}
 
 body:has(.vision)>a.fixed{display:none!important}
 .vision .item h1{margin-top:0}
