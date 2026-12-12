@@ -406,6 +406,16 @@
 .vision #quiz progress::-moz-progress-bar{background:#0047ab}
 .vision #quiz legend:focus,.vision #quiz h2:focus{outline:none}
 .vision #quiz .answers label:has(input:focus-visible){outline:3px solid #b85300;outline-offset:2px}
+.vision #configure{scroll-margin-top:106px}
+.vision #request .close{float:none;display:inline-flex;align-items:center;min-height:44px;padding:0 6px 0 0}
+.vision #request h2{line-height:1.2}
+.vision #request .match a{display:block;padding:10px 0}
+.vision #request #offer{font-size:16px;line-height:1.45;padding:12px;background:#eef5ff;margin:0 0 16px}
+.vision #result .reason{font-size:18px;line-height:1.45}
+.vision #result .qualification{background:#fff4db;color:#633f00;padding:12px;border-left:3px solid #b87300}
+.vision #result details summary{color:#00327d;min-height:48px;padding-block:12px;font-weight:600}
+.vision #result>a[data-result-pdf]{margin-block:14px}
+.vision #result .estimate~a[data-result-pdf]{color:#00327d;background:#edf3ff;text-transform:none;letter-spacing:0}
 
 html:has(.vision #quiz[open]){overflow:hidden}
 body:has(.vision)>a.fixed{display:none!important}
@@ -426,7 +436,7 @@ body:has(.vision)>a.fixed{display:none!important}
 .vision article h1{font-weight:700;margin:16px 0}
 .vision input,.vision textarea,.vision select{font-size:16px;border:1px solid #879ba6}
 .vision select{padding-right:32px}
-.vision #quiz,.vision #request,.vision #tasks{scroll-margin-top:110px}
+.vision #configure,.vision #bundle,.vision #facts,.vision #compare,.vision #examples,.vision #integration,.vision #request,.vision #tasks{scroll-margin-top:30px}
 .vision #request a:not(.btn),.vision .close,.vision>p>a{text-decoration:underline}
 .vision .policy{font-size:14px}
 .vision .option{line-height:1.45}

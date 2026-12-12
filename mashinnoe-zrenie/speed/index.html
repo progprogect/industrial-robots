@@ -343,12 +343,12 @@
 <section id="request" data-ym-block><a class="close" href="#top">Закрыть ×</a><h2>Запросить КП или консультацию</h2>
 <p>Сообщите модель или опишите задачу. Инженер проверит совместимость оборудования.</p><details id="summary" hidden><summary>Ваш подбор</summary><p id="kit"></p></details>
 <div id="custom-summary"></div><form id="lead" action="https://formspree.io/f/xaqllkqo" method="post"><input type="hidden" name="_subject" value="Заявка на камеры машинного зрения"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-<label id="modelField">Артикул или вопрос (если есть)<input name="model" placeholder="Например, MV-GE502C"></label><div class="match" role="status"></div>
+<div id="variants" hidden><label>Какое предложение скачать?<select id="version" name="version"><option value="">Только камера или считыватель</option><option value="-kit">Типовой комплект</option></select></label><p id="offer"></p></div><label id="modelField">Артикул или вопрос (если есть)<input name="model" placeholder="Например, MV-GE502C"></label><div class="match" role="status"></div>
 <label id="questionField" hidden><span>Что нужно проверить?</span><textarea id="question" name="question" rows="3"></textarea></label>
 <div class="row"><label>Телефон для связи *<input name="phone" type="tel" autocomplete="tel" aria-describedby="phoneError" required placeholder="+375 … или +7 …"><span id="phoneError" class="error" role="alert"></span></label><label id="emailField" hidden>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="Для ответа по почте"></label></div>
 <div class="row"><label>Связаться со мной<select name="channel"><option>По телефону</option><option>В Telegram</option><option>По электронной почте</option></select></label><label id="whenField" hidden>Имя пользователя в Telegram<input name="when" placeholder="@username"></label></div>
 <details><summary>Добавить город и количество</summary><div class="row"><label>Город доставки<input name="city" autocomplete="address-level2" placeholder="Минск или Москва"></label><label>Количество<input name="qty" type="number" value="1" min="1"></label></div>
-</details><div id="variants" hidden><label>Какое предложение скачать?<select id="version" name="version"><option value="">Только камера или считыватель</option><option value="-kit">Типовой комплект</option></select></label><p id="offer"></p></div><button value="pdf" class="soft" id="download" hidden>Скачать КП в PDF</button><button value="contact" id="callback">Заказать звонок</button>
+</details><button value="pdf" class="soft" id="download" hidden>Скачать КП в PDF</button><button value="contact" id="callback">Заказать звонок</button>
 <p class="policy">Отправляя форму, вы соглашаетесь с обработкой данных в соответствии с <a href="/politika-konfidencialnosti/">политикой конфиденциальности</a>.</p><div role="status" id="msg"></div></form><p><strong>ООО «Промышленные роботы»</strong></p>
 <div class="contact"><a href="tel:+375255092206">+375 25 509 22 06</a><a href="https://t.me/+375255092206">Telegram ↗</a><a href="mailto:info@promroboty.by">info@promroboty.by</a></div>
 </section>
@@ -407,7 +407,7 @@
 </div>
 
 </section>
-<section><details><summary>Доставка, крепления и внедрение</summary><p>Ориентир за одну отдельную отправку с доставкой. Итог уточним по городу, количеству и наличию на складе. Срок от трёх недель, зависит от региона, партии и наличия. Предоставим договор, счёт, отгрузочные и необходимые сопроводительные документы.</p><p><b>Крепления и чертежи</b> · Отдельно поставим готовые кронштейны или разработаем чертежи специальных креплений, рам и защитных корпусов. Для оценки достаточно начать с фото места установки и основных размеров.</p><b>Поможем подобрать камеру и объектив.</b> Работы по внедрению можно оплатить после приёмки. Условия оплаты оборудования согласуем при заказе.</details><p><a href="#request">Обсудить задачу с инженером →</a></p></section><script>
+<section><details><summary>Доставка, крепления и внедрение</summary><p>Ориентир за одну отдельную отправку с доставкой. Итог уточним по городу, количеству и наличию на складе. Срок от трёх недель, зависит от региона, партии и наличия. Предоставим договор, счёт, отгрузочные и необходимые сопроводительные документы.</p><p><b>Крепления и чертежи</b> · Отдельно поставим готовые кронштейны или разработаем чертежи специальных креплений, рам и защитных корпусов. Для оценки достаточно начать с фото места установки и основных размеров.</p><b>Поможем подобрать камеру и объектив.</b> Работы по внедрению можно оплатить после приёмки. Условия оплаты оборудования согласуем при заказе.</details><p><a href="#request" data-intent="system">Обсудить задачу с инженером →</a></p></section><script>
 ;(()=>{
 if(location.hash==='#contacts'||location.hash==='#how')location.replace(location.hash==='#contacts'?'#request':'#quiz')
 
@@ -496,8 +496,11 @@ function makeEstimate(key,answers,host){
   }
   if(answers.mount!=='have'&&!options.some(o=>o.checked&&o.dataset.kind==='mount'))separate.push('крепление')
   info.textContent=(separate.length?'Если нужно, отдельно подберём и рассчитаем '+separate.join(', ')+'. ':'')+'Монтаж и программирование в сумму не входят.'
-  missing.textContent=options.every(o=>o.checked)?'Состав совпадает с типовым КП.':'В типовом PDF состав фиксирован. Запросите расчёт, чтобы получить предложение на выбранные позиции.'
-  host.selection={key,total,items,details:info.textContent,source:host.id==='result'?'quiz':'card'}
+  const full=options.every(o=>o.checked)
+  missing.textContent=full?'Состав совпадает с типовым КП.':items.length===1?'Выбрано только устройство.':'Для этого состава подготовим индивидуальное КП по запросу.'
+  const pdf=host.querySelector('[data-result-pdf]')
+  if(pdf)pdf.textContent=full?'Скачать КП на комплект':items.length===1?'Скачать КП на устройство':'Скачать пример КП на типовой комплект'
+  host.selection={key,total,items,full:options.every(o=>o.checked),details:info.textContent,source:host.id==='result'?'quiz':'card'}
  }
  options.forEach(box=>box.onchange=()=>{
   if(key==='inspection'&&box.dataset.kind==='light'&&box.checked&&box===options[3]&&!options[2].checked)options[2].checked=true
@@ -510,7 +513,12 @@ function makeEstimate(key,answers,host){
 }
 function initEstimate(){
  const block=q('#configure')
- if(block&&initial)makeEstimate(initial,{},block)
+ if(block&&initial){
+ makeEstimate(initial,{},block)
+ const expand=()=>{if(location.hash==='#configure'){block.open=true;block.scrollIntoView({block:'start'})}}
+ expand()
+ window.addEventListener('hashchange',expand)
+}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initEstimate)
 else initEstimate()
@@ -534,10 +542,13 @@ function setupFrameCount(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupFrameCount)
 else setupFrameCount()
 
-let purpose='consult',lastQuestion='',notesByPurpose={}
+let purpose='consult',lastQuestion='',notesByPurpose={},requestSource=null,fromQuiz=false,modelsByPurpose={}
 const modelField=lead.elements.model,question=q('#question'),phoneInput=lead.elements.phone
 function intent(value){
- if(lastQuestion)notesByPurpose[lastQuestion]=question.value
+ if(lastQuestion){notesByPurpose[lastQuestion]=question.value;modelsByPurpose[lastQuestion]=modelField.value}
+ modelField.value=modelsByPurpose[value]||''
+ modelField.required=value==='sku'
+ modelField.oninput()
  lastQuestion=value
  question.value=notesByPurpose[value]||''
  purpose=value
@@ -546,10 +557,10 @@ function intent(value){
  question.disabled=q('#questionField').hidden
  question.placeholder=value==='system'?'Например, 40 коробок в минуту. Если клапан открыт, остановить линию.':''
  if(value==='system'&&!question.value)question.value=wizard.elements.detail.value
- q('#modelField').firstChild.textContent=value==='sku'?'Артикул или модель':'Артикул или вопрос (если есть)'
- q('#modelField').hidden=value==='system'
- modelField.disabled=value==='system'
- q('.match').hidden=value==='system'
+ q('#modelField').firstChild.textContent=value==='sku'?'Артикул или модель *':'Артикул или вопрос (если есть)'
+ q('#modelField').hidden=value==='system'||(value==='consult'&&!!active)||!!selectedQuote
+ modelField.disabled=q('#modelField').hidden
+ q('.match').hidden=modelField.disabled
  q('#callback').dataset.default=({system:'Запросить оценку',check:'Проверить комплект',sku:'Запросить цену и срок'})[value]||'Заказать звонок'
  if(special){
  q('#request h2').textContent=({sku:'Цена и срок по артикулу',system:'Оценить внедрение',check:'Проверить комплект'})[value]
@@ -560,7 +571,7 @@ function intent(value){
  q('#variants').hidden=special||!active
  q('#download').hidden=special||!active
  q('#download').disabled=special||!active
- q('#summary').hidden=special||!q('#kit').textContent||active!==pick(answers).slug
+ q('#summary').hidden=!fromQuiz||special||!q('#kit').textContent||active!==pick(answers).slug
  q('#msg').textContent=''
  channel.onchange()
 }
@@ -568,28 +579,39 @@ modelField.oninput=()=>{
  let key=modelField.value.toLowerCase().replace(/[^a-z0-9]/g,''),box=q('.match')
  box.replaceChildren()
  if(key.length<5)return
- let entry=Object.entries(catalog).find(([,v])=>v[0].toLowerCase().replace(/[^a-z0-9]/g,'').includes(key))
- if(!entry){box.textContent='Модели нет в подборке. Уточним возможность поставки по артикулу.';return}
+ let entries=Object.entries(catalog).filter(([,v])=>v[0].toLowerCase().replace(/[^a-z0-9]/g,'').includes(key))
+ if(!entries.length){box.textContent='Модели нет в подборке. Уточним возможность поставки по артикулу.';return}
+ for(const entry of entries){
  let a=document.createElement('a')
  a.href='/mashinnoe-zrenie/MODEL/'.replace('MODEL',entry[0])+location.search
  a.textContent=entry[1][0]+' — '+entry[1][1]+' · Открыть'
  box.append(a)
+ }
 }
 phoneInput.oninput=()=>{phoneInput.removeAttribute('aria-invalid');q('#phoneError').textContent=''}
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href="#request"]')
  if(!a)return
+ requestSource=a
+ fromQuiz=!!a.closest('#result')
+ q('#request .close').textContent=fromQuiz?'← Вернуться к подбору':'← Назад'
+ q('#summary').open=false
  selectedQuote=a.hasAttribute('data-custom')?a.closest('#configure,#result').selection:null
  q('#custom-summary').textContent=''
  if(a.closest('#result')){
  modal.close()
  const selected=pick(answers)
  offer(selected.slug)
+ if(selected.slug&&!selectedQuote){
+  q('#version').value=q('#result').selection.items.length>1?'-kit':''
+  q('#version').onchange()
+ }
 }else if(a.matches('[data-bundle],[data-device]')||a.dataset.intent){
  offer(initial)
  q('#version').value=a.hasAttribute('data-bundle')?'-kit':''
  q('#version').onchange()
- }else if(active){q('#request h2').textContent='Получить предложение';q('#request h2 + p').textContent='Для скачивания укажите телефон.'}
+ }else{offer(initial)}
+ if(selectedQuote)offer(selectedQuote.key)
  intent(selectedQuote?'check':a.dataset.intent||'consult')
  if(selectedQuote){
  q('#custom-summary').textContent=selectedQuote.items.join('\n')+'\n'+selectedQuote.total+'\n'+selectedQuote.details
@@ -598,8 +620,27 @@ document.addEventListener('click',e=>{
  q('#request h2 + p').textContent='Состав уже внесён в заявку. Проверим совместимость и уточним цену с доставкой.'
  q('#questionField span').textContent='Что ещё учесть при подборе?'
  }
+ if(fromQuiz&&active&&!selectedQuote&&!q('#result').selection.full&&q('#result').selection.items.length>1){
+  q('#request h2').textContent='Пример КП на типовой комплект'
+  q('#request h2 + p').textContent='В PDF указан стандартный набор. Чтобы получить цену только выбранных позиций, вернитесь к подбору и нажмите «Уточнить цену выбранного набора».'
+ }else if(fromQuiz&&!active){
+  q('#request h2').textContent='Обсудить задачу с инженером'
+  q('#request h2 + p').textContent='Ответы из подбора уже добавлены. Оставьте телефон, чтобы уточнить решение и стоимость.'
+ }
+ else if(active&&purpose==='consult'){
+  q('#request h2').textContent='Скачать коммерческое предложение'
+  q('#request h2 + p').textContent='Выберите вариант КП и укажите телефон. PDF можно скачать сразу после отправки формы.'
+ }
  track('request_open',{purpose})
 })
+q('#request .close').onclick=e=>{
+ if(!requestSource)return
+ e.preventDefault();e.stopImmediatePropagation()
+ if(fromQuiz){location.hash='quiz';return}
+ history.replaceState(null,'',location.pathname+location.search)
+ requestSource.focus({preventScroll:true})
+ requestSource.scrollIntoView({block:'center',behavior:'instant'})
+}
 function zoom(){
  const viewer=q('.viewer')
  viewer.querySelector('button').onclick=()=>viewer.close()
@@ -691,16 +732,31 @@ wizard.onsubmit=e=>{
  let {slug,parts,note}=pick(answers)
  show(4);offer(slug)
  let title=slug?'Предварительный комплект':'Нужна проверка инженера'
- q('#result').innerHTML='<h2>'+title+'</h2><ul>'+[...note,...parts].map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(slug?'':'<p>Передадим ответы инженеру для оценки.</p>')+'<a class="btn" href="#request">'+(slug?'Скачать типовое КП':'Обсудить с инженером')+'</a> <button class="soft" type="button" id="printkit">Распечатать подбор</button> <button class="soft" type="button" id="revise">Изменить ответы</button> <button class="soft" type="button" id="reset">Начать заново</button>'
+ q('#result').innerHTML='<h2>'+title+'</h2><ul>'+[...note,...parts].map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(slug?'':'<p>Передадим ответы инженеру для оценки.</p>')+'<a class="btn" data-result-pdf href="#request">'+(slug?'Скачать типовое КП':'Обсудить с инженером')+'</a> <button class="soft" type="button" id="printkit">Распечатать подбор</button> <button class="soft" type="button" id="revise">Изменить ответы</button> <button class="soft" type="button" id="reset">Начать заново</button>'
  if(slug){
   const host=q('#result')
   makeEstimate(slug,answers,host)
-  host.insertBefore(host.querySelector('.estimate'),host.querySelector('ul'))
+  const why=host.querySelector('ul')
+  const intro=document.createElement('p')
+  intro.className='reason'
+  intro.textContent=parts[0]
+  host.querySelector('h2').after(intro)
+  for(const text of note){
+   const warning=document.createElement('p')
+   warning.className='qualification';warning.textContent=text;intro.after(warning)
+  }
+  for(let i=0;i<note.length+1;i++)why.firstElementChild.remove()
+  const more=document.createElement('details')
+  more.innerHTML='<summary>Как выбраны объектив, свет и крепление?</summary>'
+  why.before(host.querySelector('.estimate'))
+  more.append(why)
+  host.querySelector('.estimate').after(more)
+  more.after(host.querySelector('[data-result-pdf]'))
  }
  q('#printkit').onclick=()=>{document.querySelector('.vision').classList.add('printkit');window.print();document.querySelector('.vision').classList.remove('printkit')}
  q('#revise').onclick=()=>{show(3);topStep()}
  q('#reset').onclick=()=>{wizard.reset();if(initial)wizard.elements.task.value=initial;show(0);topStep()}
- q('#summary').hidden=false;q('#kit').textContent=[...note,...parts].join('\n')
+ q('#summary').hidden=false;q('#kit').textContent=[wizard.elements.detail.value.trim(),...note,...parts].filter(Boolean).join('\n')
  track('quiz_complete')
  }
  topStep()
@@ -716,7 +772,7 @@ lead.onsubmit=async e=>{
  const data=new FormData(lead)
  if(selectedQuote)data.set('selection',q('#custom-summary').textContent)
  for(const key of ['utm_source','utm_medium','utm_campaign','utm_content']){let val=new URLSearchParams(location.search).get(key);if(val)data.set(key,val.slice(0,100))}
- data.set('purpose',purpose);data.set('intent',kind);data.set('product',catalog[slug]?.[0]||'Подбор');data.set('answers',JSON.stringify((purpose==='consult'&&!q('#summary').hidden)||selectedQuote?.source==='quiz'?answers:{}));data.set('kit',purpose==='consult'&&!q('#summary').hidden?q('#kit').textContent:'')
+ data.set('purpose',purpose);data.set('intent',kind);data.set('product',purpose==='sku'?modelField.value.trim():catalog[slug]?.[0]||'Подбор');data.set('answers',JSON.stringify((purpose==='consult'&&!q('#summary').hidden)||selectedQuote?.source==='quiz'?answers:{}));data.set('kit',purpose==='consult'&&!q('#summary').hidden?q('#kit').textContent:'')
  busy=true;lead.querySelectorAll('button').forEach(b=>b.disabled=true);msg.textContent='Проверяем заявку…'
  try{
  {
