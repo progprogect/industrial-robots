@@ -614,6 +614,7 @@ if(initial){
   if(location.hash!=='#request'&&requestSource)direct()
  })
 }
+const recentLeads=new Map()
 lead.onsubmit=async e=>{
  e.preventDefault();e.stopImmediatePropagation()
  if(busy)return
@@ -631,18 +632,35 @@ lead.onsubmit=async e=>{
   data.set('Параметры подбора',rows.join('\n'))
  }
  data.set('kit',includeQuiz?q('#kit').textContent:'')
+ if(data.get('_gotcha'))return
+ let accepted=false
  busy=true;lead.querySelectorAll('button').forEach(b=>b.disabled=true);msg.textContent='Проверяем заявку…'
  try{
  {
- let res=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:data,signal:AbortSignal.timeout(15000)})
- if(!res.ok)throw Error()
- msg.textContent='Спасибо, заявку получили. Свяжемся выбранным способом. '
- if(window.gtag)gtag('event','form_submit',{event_category:'engagement',event_label:'Contact Form'})
- if(typeof ym==='function')ym(110019683,'reachGoal','generate_lead')
- track('generate_lead',{purpose,lead_type:kind,method:['phone','telegram','email','whatsapp'][channel.selectedIndex]})
+ let key=JSON.stringify([...data].filter(([k])=>!k.startsWith('utm_')))
+ let previous=recentLeads.get(key)||0
+ try{
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))
+  key='vision:'+Array.from(new Uint8Array(digest)).join('.')
+  previous=recentLeads.get(key)||0
+  previous=Math.max(previous,Number(sessionStorage.getItem(key))||0)
+ }catch{}
+ if(Date.now()-previous<300000){
+  msg.textContent='Мы уже получили эту заявку. '
+ }else{
+  const res=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:data,signal:AbortSignal.timeout(15000)})
+  if(!res.ok||res.redirected||res.status!==204&&(await res.json()).ok!==true)throw Error()
+  const now=Date.now()
+  recentLeads.set(key,now)
+  if(key.startsWith('vision:'))try{sessionStorage.setItem(key,String(now))}catch{}
+  msg.textContent='Спасибо, заявку получили. Свяжемся выбранным способом. '
+  try{track('generate_lead',{purpose,lead_type:kind,method:['phone','telegram','email','whatsapp'][channel.selectedIndex]})}catch{}
+  try{if(typeof ym==='function')ym(110019683,'reachGoal','generate_lead')}catch{}
+ }
+ accepted=true
  }
  if(kind==='pdf'){let a=document.createElement('a');a.href='{{SITE_ROOT_PREFIX}}/assets/vision/'+slug+data.get('version')+'.pdf';a.download=slug+data.get('version')+'.pdf';a.textContent='Открыть PDF';msg.append(a);a.click();track('kp_download',{event_category:'conversion',link_url:a.href});if(typeof ym==='function')ym(110019683,'reachGoal','kp_download')}
- }catch{msg.textContent='Не удалось подтвердить приём заявки. Данные остались в форме. Позвоните нам или напишите в Telegram.'}
+ }catch{if(!accepted)msg.textContent='Не удалось подтвердить приём заявки. Данные остались в форме. Позвоните нам или напишите в Telegram.'}
  finally{busy=false;lead.querySelectorAll('button').forEach(b=>b.disabled=false);msg.scrollIntoView({block:'nearest'})}
 }
 document.addEventListener('click',e=>{let a=e.target.closest('a');if(!a)return;let method=a.protocol==='tel:'?'phone':a.protocol==='mailto:'?'email':a.hostname==='t.me'?'telegram':a.hostname==='wa.me'?'whatsapp':'';if(method&&method!=="phone")track('contact_click',{method})})
