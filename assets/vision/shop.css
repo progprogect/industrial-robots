@@ -434,6 +434,13 @@
 .vision #bundle .part-list h3{font-size:17px}
 }
 .vision #bundle .kit-freight{font-size:15px;line-height:1.45;color:#465970;margin:4px 0 20px}
+.vision section.order-terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:36px 0 0;padding:26px;background:#fff;border-bottom:1px solid #d6e0ef}
+.vision .order-terms h3{margin:0 0 10px;font-size:19px;font-weight:700;line-height:1.28;color:#00327d}
+.vision .order-terms div p{margin:0;line-height:1.55;font-size:16px}
+.vision .item~#request:not(:target),.vision .item~#request:target{display:block}
+.vision #request .close[hidden]{display:none}
+@media (max-width:850px){.vision section.order-terms{grid-template-columns:1fr;gap:20px;padding:18px}
+}
 
 html:has(.vision #quiz[open]){overflow:hidden}
 body:has(.vision)>a.fixed{display:none!important}

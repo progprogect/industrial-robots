@@ -112,71 +112,6 @@
  <article class="item"><div class="visual"><img class="product" src="{{SITE_ROOT_PREFIX}}/assets/vision/inspection.png" alt="MindVision MV-GE502C-T1V-C"><div>MindVision MV-GE502C-T1V-C</div></div>
  <div><h1>Контроль дефектов и сборки</h1><p>Для деталей, которые останавливаются на время съёмки. Нужны объектив, подсветка и компьютер.</p><div class="parameters">5 Мп · цвет · до 24 кадра/с · GigE · нужен ПК</div>
  <div class="cost"><span>Минск ≈ 4 220 BYN</span><span>Москва ≈ 119 300 RUB</span></div><small>За одно устройство с доставкой от трёх недель</small><div class="subcta"><a class="btn" href="#request" data-device>Скачать КП</a><a class="btn soft" href="#quiz">Подобрать комплект</a></div></div></article>
-
-<dialog id="quiz" data-ym-block aria-label="Подбор комплекта">
-<div class="quiz-head"><span id="step" aria-live="polite"></span><button type="button" class="dismiss">Закрыть ×</button></div>
-<progress aria-label="Прогресс подбора" max="4" value="1"></progress>
-<form id="wizard" method="dialog">
-<fieldset><legend>Что нужно сделать?</legend><p class="hint">Выберите одну задачу. На следующих шагах можно пропустить неизвестные параметры.</p>
-<div class="answers ans-task" role="radiogroup" aria-label="Задача"><label><input type="radio" name="task" value="inspection" required><span>Найти дефект или проверить сборку</span></label>
-<label><input type="radio" name="task" value="codes" required><span>Считать Data Matrix или QR</span></label>
-<label><input type="radio" name="task" value="motion" required><span>Найти деталь на ленте для робота</span></label>
-<label><input type="radio" name="task" value="speed" required><span>Снять быстрый процесс по кадрам</span></label>
-<label><input type="radio" name="task" value="edge" required><span>Запустить своё ПО внутри камеры</span></label>
-<label><input type="radio" name="task" value="other" required><span>Другая задача или пока не знаю</span></label>
-</div>
-<label>Что важно увидеть? (необязательно) <textarea name="detail" rows="2" placeholder="Например, царапину на блестящем металле"></textarea></label></fieldset>
-<fieldset hidden><legend>Как движется объект?</legend>
-<div class="answers ans-move" role="radiogroup" aria-label="Во время съёмки"><label><input type="radio" name="move" value="" checked><span>Пока не знаю</span></label>
-<label><input type="radio" name="move" value="still"><span>Стоит или останавливается</span></label>
-<label><input type="radio" name="move" value="belt"><span>Движется непрерывно</span></label>
-</div>
-<div class="row"><label>Скорость, м/с<input name="speed" type="number" step="any" min="0" inputmode="decimal" placeholder="Если известна"></label><label>Нужно кадров/с<input name="fps" type="number" min="1" inputmode="numeric" placeholder="Если известно"></label></div></fieldset>
-<fieldset hidden><legend>Какая зона должна попасть в кадр?</legend>
-<div class="row"><label>Ширина зоны, мм<input name="width" type="number" min="1" inputmode="numeric" placeholder="Например, 300"></label><label>От объектива до детали, мм<input name="dist" type="number" min="1" inputmode="numeric" placeholder="Например, 600"></label></div>
-<div class="answers ans-surface" role="radiogroup" aria-label="Поверхность или признак"><b>Поверхность или признак</b><label><input type="radio" name="surface" value="" checked><span>Нужно уточнить</span></label>
-<label><input type="radio" name="surface" value="matte"><span>Матовая поверхность</span></label>
-<label><input type="radio" name="surface" value="gloss"><span>Блики, металл, плёнка</span></label>
-<label><input type="radio" name="surface" value="shape"><span>Контур или отверстие</span></label>
-<label><input type="radio" name="surface" value="color"><span>Важен цвет</span></label>
-</div></fieldset>
-<fieldset hidden><legend>Что уже есть на месте?</legend><p class="hint">Отметьте, что у вас есть. Остальное предложим в составе комплекта.</p>
-<div class="row"><div class="answers ans-light" role="radiogroup" aria-label="Освещение"><b>Освещение</b><label><input type="radio" name="light" value="" checked><span>Только цеховой свет / не знаю</span></label>
-<label><input type="radio" name="light" value="yes"><span>Есть машинная подсветка</span></label>
-</div>
-<div class="answers ans-lens" role="radiogroup" aria-label="Оптика"><b>Оптика</b><label><input type="radio" name="lens" value="" checked><span>Нужен объектив / не знаю</span></label>
-<label><input type="radio" name="lens" value="yes"><span>Есть объектив</span></label>
-</div>
-<div class="answers ans-mount" role="radiogroup" aria-label="Крепление"><b>Крепление</b><label><input type="radio" name="mount" value="" checked><span>Пока не знаю</span></label>
-<label><input type="radio" name="mount" value="have"><span>Есть стойка или кронштейн</span></label>
-<label><input type="radio" name="mount" value="stock"><span>Нужен готовый кронштейн</span></label>
-<label><input type="radio" name="mount" value="custom"><span>Нужен нестандартный узел</span></label>
-<label><input type="radio" name="mount" value="frame"><span>Нужна рама над линией</span></label>
-<label><input type="radio" name="mount" value="housing"><span>Нужен защитный корпус</span></label>
-</div>
-<label>Место установки<input name="site" placeholder="Например, вибрация, пыль, мойка"></label>
-<div class="answers ans-pc" role="radiogroup" aria-label="Обработка"><b>Обработка</b><label><input type="radio" name="pc" value="" checked><span>Нет компьютера / не знаю</span></label>
-<label><input type="radio" name="pc" value="yes"><span>Компьютер уже есть</span></label>
-<label><input type="radio" name="pc" value="edge"><span>Только внутри камеры</span></label>
-</div></div></fieldset>
-<div class="quiz-actions"><button type="button" class="soft" id="prev" hidden>← Назад</button> <button id="next">Далее →</button></div></form>
-<div id="result" hidden></div></dialog>
-<section id="request" data-ym-block><a class="close" href="#top">Закрыть ×</a><h2>Запросить КП или консультацию</h2>
-<p>Сообщите модель или опишите задачу. Инженер проверит совместимость оборудования.</p><details id="summary" hidden><summary>Ваш подбор</summary><p id="kit"></p></details>
-<div id="custom-summary"></div><form id="lead" action="https://formspree.io/f/xaqllkqo" method="post"><input type="hidden" name="_subject" value="Заявка на камеры машинного зрения"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-<div id="variants" hidden><label>Какое предложение скачать?<select id="version" name="version"><option value="">Только камера или считыватель</option><option value="-kit">Типовой комплект</option></select></label><p id="offer"></p></div><label id="modelField">Артикул или вопрос (если есть)<input name="model" spellcheck="false" autocapitalize="off" placeholder="Например, MV-GE502C-T1V-C"></label>
-<label id="questionField" hidden><span>Что нужно проверить?</span><textarea id="question" name="question" rows="3"></textarea></label>
-<div class="row"><label>Телефон для связи *<input name="phone" type="tel" autocomplete="tel" aria-describedby="phoneError" required placeholder="+375 … или +7 …"><span id="phoneError" class="error" role="alert"></span></label><label id="emailField" hidden>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="Для ответа по почте"></label></div>
-<div class="row"><label>Связаться со мной<select name="channel"><option>По телефону</option><option>В Telegram</option><option>По электронной почте</option><option>В WhatsApp</option></select></label><label id="whenField" hidden>Имя пользователя в Telegram<input name="when" placeholder="@username"></label></div>
-<details><summary>Добавить город и количество</summary><div class="row"><label>Город доставки<input name="city" autocomplete="address-level2" placeholder="Минск или Москва"></label><label>Количество<input name="qty" type="number" value="1" min="1"></label></div>
-</details><button value="pdf" class="soft" id="download" hidden>Скачать КП в PDF</button><button value="contact" id="callback">Заказать звонок</button>
-<p class="policy">Отправляя форму, вы соглашаетесь с обработкой данных в соответствии с <a href="{{PRIVACY_PAGE_HREF}}">политикой конфиденциальности</a>.</p><div role="status" id="msg"></div></form><p><strong>ООО «Промышленные роботы»</strong></p>
-<div class="contact"><a href="tel:+375255092206">+375 25 509 22 06</a><a href="https://t.me/+375255092206">Telegram ↗</a><a href="https://wa.me/375255092206" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="mailto:info@promroboty.by">info@promroboty.by</a></div>
-</section>
-
-<dialog class="viewer" aria-label="Увеличенное изображение"><button type="button">Закрыть ×</button><img alt=""></dialog>
-
-
  <div class="jump"><a href="#bundle">Цена комплекта</a><a href="#facts">Характеристики</a><a href="#compare">Hikrobot или MindVision?</a><a href="#integration">Внедрение</a><a href="#request" data-intent="check">Проверить совместимость</a></div>
  <section class="bundle" id="bundle"><h2>Что входит в типовой комплект</h2><div class="cost"><span>Минск ≈ 7 300 BYN</span><span>Москва ≈ 203 000 RUB</span></div><p class="kit-freight">Доставка включена. Уточним цену для вашего города и количества комплектов.</p><p>Проверка матовых деталей на неподвижном столе. Внешний компьютер заказчика принимает кадры по сети. Кольцевой свет помогает получить одинаковую яркость на каждом снимке.</p><ul class="part-list"><li><div class="part-icon"><img src="{{SITE_ROOT_PREFIX}}/assets/vision/inspection.png" loading="lazy" alt=""></div><div><h3>Цветная камера</h3><span>MindVision MV-GE502C-T1V-C</span><p>Передаёт снимки на компьютер для проверки цвета и сборки.</p></div></li><li><div class="part-icon"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11h7v26H7zM14 9h9v30h-9zM23 11h8l6-4h5v34h-5l-6-4h-8zM18 14v20m10-19v18M37 8v32"/></svg></div><div><h3>Объектив</h3><span>MindVision MV-LD-16-10M-JT05, 16 мм</span><p>Определяет, какая часть изделия попадёт в кадр с выбранного расстояния.</p></div></li><li><div class="part-icon"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="18"/><circle cx="23" cy="23" r="9"/><circle cx="23" cy="23" r="13.5" stroke-dasharray="1 4.3" stroke-width="3"/><path d="M36 36l7 7"/></svg></div><div><h3>Кольцевая подсветка</h3><span>MV-RIR130-W, белая, 24 В</span><p>Освещает деталь вокруг объектива, чтобы на снимках было меньше теней.</p></div></li><li><div class="part-icon"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="38" height="34" rx="4"/><path d="M12 17h5m8 0h11M12 30h12m8 0h4"/><circle cx="21" cy="17" r="4"/><circle cx="28" cy="30" r="4"/></svg></div><div><h3>Контроллер освещения</h3><span>MV_SDT24120_4CH</span><p>Задаёт яркость подсветки для повторяемых условий съёмки.</p></div></li></ul><p>Монтаж и программирование рассчитываются отдельно.</p><a class="btn" href="#request" data-bundle>Скачать КП на комплект</a><details id="configure"><summary>Изменить состав и пересчитать цену</summary></details></section>
  <section class="demo"><h2>Пример задачи</h2><div class="scene"><img loading="lazy" src="{{SITE_ROOT_PREFIX}}/assets/images/vision/defects-caps.webp" alt="Проверка крышек"><div><h3>Проверка крышек</h3><p>На снимках видны различия в цвете и форме крышек. Чтобы программа отличала брак от бликов, зафиксируем подсветку и сравним образцы годных и дефектных деталей.</p></div></div><h3 class="sample-heading">Как выглядит дефект в кадре</h3>
@@ -246,7 +181,77 @@
 </div>
 
 </section>
-<section><details><summary>Доставка, крепления и внедрение</summary><p>Ориентир за одну отдельную отправку с доставкой. Итог уточним по городу, количеству и наличию на складе. Срок от трёх недель, зависит от региона, партии и наличия. Предоставим договор, счёт, отгрузочные и необходимые сопроводительные документы.</p><p><b>Крепления и чертежи</b> · Отдельно поставим готовые кронштейны или разработаем чертежи специальных креплений, рам и защитных корпусов. Для оценки достаточно начать с фото места установки и основных размеров.</p><b>Поможем подобрать камеру и объектив.</b> Работы по внедрению можно оплатить после приёмки. Условия оплаты оборудования согласуем при заказе.</details><p><a href="#request" data-intent="system">Обсудить задачу с инженером →</a></p></section><script>
+
+ <section class="order-terms" aria-label="Условия заказа">
+<div><h3>Доставка от трёх недель</h3><p>В цену входит доставка одной посылкой. Срок и стоимость уточним по городу, количеству и наличию на складе. Подготовим договор, счёт и отгрузочные документы.</p></div>
+<div><h3>Крепления и чертежи</h3><p>Поставим готовый кронштейн или разработаем чертежи крепления, рамы и защитного корпуса. Для оценки нужны фото места установки и основные размеры.</p></div>
+<div><h3>Внедрение на линии</h3><p>Подберём оптику и свет, установим камеру и подключим её к оборудованию. Работы можно оплатить после приёмки. Условия оплаты оборудования согласуем отдельно.</p></div>
+</section>
+
+<dialog id="quiz" data-ym-block aria-label="Подбор комплекта">
+<div class="quiz-head"><span id="step" aria-live="polite"></span><button type="button" class="dismiss">Закрыть ×</button></div>
+<progress aria-label="Прогресс подбора" max="4" value="1"></progress>
+<form id="wizard" method="dialog">
+<fieldset><legend>Что нужно сделать?</legend><p class="hint">Выберите одну задачу. На следующих шагах можно пропустить неизвестные параметры.</p>
+<div class="answers ans-task" role="radiogroup" aria-label="Задача"><label><input type="radio" name="task" value="inspection" required><span>Найти дефект или проверить сборку</span></label>
+<label><input type="radio" name="task" value="codes" required><span>Считать Data Matrix или QR</span></label>
+<label><input type="radio" name="task" value="motion" required><span>Найти деталь на ленте для робота</span></label>
+<label><input type="radio" name="task" value="speed" required><span>Снять быстрый процесс по кадрам</span></label>
+<label><input type="radio" name="task" value="edge" required><span>Запустить своё ПО внутри камеры</span></label>
+<label><input type="radio" name="task" value="other" required><span>Другая задача или пока не знаю</span></label>
+</div>
+<label>Что важно увидеть? (необязательно) <textarea name="detail" rows="2" placeholder="Например, царапину на блестящем металле"></textarea></label></fieldset>
+<fieldset hidden><legend>Как движется объект?</legend>
+<div class="answers ans-move" role="radiogroup" aria-label="Во время съёмки"><label><input type="radio" name="move" value="" checked><span>Пока не знаю</span></label>
+<label><input type="radio" name="move" value="still"><span>Стоит или останавливается</span></label>
+<label><input type="radio" name="move" value="belt"><span>Движется непрерывно</span></label>
+</div>
+<div class="row"><label>Скорость, м/с<input name="speed" type="number" step="any" min="0" inputmode="decimal" placeholder="Если известна"></label><label>Нужно кадров/с<input name="fps" type="number" min="1" inputmode="numeric" placeholder="Если известно"></label></div></fieldset>
+<fieldset hidden><legend>Какая зона должна попасть в кадр?</legend>
+<div class="row"><label>Ширина зоны, мм<input name="width" type="number" min="1" inputmode="numeric" placeholder="Например, 300"></label><label>От объектива до детали, мм<input name="dist" type="number" min="1" inputmode="numeric" placeholder="Например, 600"></label></div>
+<div class="answers ans-surface" role="radiogroup" aria-label="Поверхность или признак"><b>Поверхность или признак</b><label><input type="radio" name="surface" value="" checked><span>Нужно уточнить</span></label>
+<label><input type="radio" name="surface" value="matte"><span>Матовая поверхность</span></label>
+<label><input type="radio" name="surface" value="gloss"><span>Блики, металл, плёнка</span></label>
+<label><input type="radio" name="surface" value="shape"><span>Контур или отверстие</span></label>
+<label><input type="radio" name="surface" value="color"><span>Важен цвет</span></label>
+</div></fieldset>
+<fieldset hidden><legend>Что уже есть на месте?</legend><p class="hint">Отметьте, что у вас есть. Остальное предложим в составе комплекта.</p>
+<div class="row"><div class="answers ans-light" role="radiogroup" aria-label="Освещение"><b>Освещение</b><label><input type="radio" name="light" value="" checked><span>Только цеховой свет / не знаю</span></label>
+<label><input type="radio" name="light" value="yes"><span>Есть машинная подсветка</span></label>
+</div>
+<div class="answers ans-lens" role="radiogroup" aria-label="Оптика"><b>Оптика</b><label><input type="radio" name="lens" value="" checked><span>Нужен объектив / не знаю</span></label>
+<label><input type="radio" name="lens" value="yes"><span>Есть объектив</span></label>
+</div>
+<div class="answers ans-mount" role="radiogroup" aria-label="Крепление"><b>Крепление</b><label><input type="radio" name="mount" value="" checked><span>Пока не знаю</span></label>
+<label><input type="radio" name="mount" value="have"><span>Есть стойка или кронштейн</span></label>
+<label><input type="radio" name="mount" value="stock"><span>Нужен готовый кронштейн</span></label>
+<label><input type="radio" name="mount" value="custom"><span>Нужен нестандартный узел</span></label>
+<label><input type="radio" name="mount" value="frame"><span>Нужна рама над линией</span></label>
+<label><input type="radio" name="mount" value="housing"><span>Нужен защитный корпус</span></label>
+</div>
+<label>Место установки<input name="site" placeholder="Например, вибрация, пыль, мойка"></label>
+<div class="answers ans-pc" role="radiogroup" aria-label="Обработка"><b>Обработка</b><label><input type="radio" name="pc" value="" checked><span>Нет компьютера / не знаю</span></label>
+<label><input type="radio" name="pc" value="yes"><span>Компьютер уже есть</span></label>
+<label><input type="radio" name="pc" value="edge"><span>Только внутри камеры</span></label>
+</div></div></fieldset>
+<div class="quiz-actions"><button type="button" class="soft" id="prev" hidden>← Назад</button> <button id="next">Далее →</button></div></form>
+<div id="result" hidden></div></dialog>
+<section id="request" data-ym-block><a class="close" href="#top">Закрыть ×</a><h2>Запросить КП или консультацию</h2>
+<p>Сообщите модель или опишите задачу. Инженер проверит совместимость оборудования.</p><details id="summary" hidden><summary>Ваш подбор</summary><p id="kit"></p></details>
+<div id="custom-summary"></div><form id="lead" action="https://formspree.io/f/xaqllkqo" method="post"><input type="hidden" name="_subject" value="Заявка на камеры машинного зрения"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+<div id="variants" hidden><label>Какое предложение скачать?<select id="version" name="version"><option value="">Только камера или считыватель</option><option value="-kit">Типовой комплект</option></select></label><p id="offer"></p></div><label id="modelField">Артикул или вопрос (если есть)<input name="model" spellcheck="false" autocapitalize="off" placeholder="Например, MV-GE502C-T1V-C"></label>
+<label id="questionField" hidden><span>Что нужно проверить?</span><textarea id="question" name="question" rows="3"></textarea></label>
+<div class="row"><label>Телефон для связи *<input name="phone" type="tel" autocomplete="tel" aria-describedby="phoneError" required placeholder="+375 … или +7 …"><span id="phoneError" class="error" role="alert"></span></label><label id="emailField" hidden>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="Для ответа по почте"></label></div>
+<div class="row"><label>Связаться со мной<select name="channel"><option>По телефону</option><option>В Telegram</option><option>По электронной почте</option><option>В WhatsApp</option></select></label><label id="whenField" hidden>Имя пользователя в Telegram<input name="when" placeholder="@username"></label></div>
+<details><summary>Добавить город и количество</summary><div class="row"><label>Город доставки<input name="city" autocomplete="address-level2" placeholder="Минск или Москва"></label><label>Количество<input name="qty" type="number" value="1" min="1"></label></div>
+</details><button value="pdf" class="soft" id="download" hidden>Скачать КП в PDF</button><button value="contact" id="callback">Заказать звонок</button>
+<p class="policy">Отправляя форму, вы соглашаетесь с обработкой данных в соответствии с <a href="{{PRIVACY_PAGE_HREF}}">политикой конфиденциальности</a>.</p><div role="status" id="msg"></div></form><p><strong>ООО «Промышленные роботы»</strong></p>
+<div class="contact"><a href="tel:+375255092206">+375 25 509 22 06</a><a href="https://t.me/+375255092206">Telegram ↗</a><a href="https://wa.me/375255092206" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="mailto:info@promroboty.by">info@promroboty.by</a></div>
+</section>
+
+<dialog class="viewer" aria-label="Увеличенное изображение"><button type="button">Закрыть ×</button><img alt=""></dialog>
+
+<script>
 ;(()=>{
 if(location.hash==='#contacts'||location.hash==='#how')location.replace(location.hash==='#contacts'?'#request':'#quiz')
 
@@ -416,6 +421,7 @@ phoneInput.oninput=()=>{phoneInput.removeAttribute('aria-invalid');q('#phoneErro
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href="#request"]')
  if(!a)return
+ q('#request .close').hidden=false
  requestSource=a
  fromQuiz=!!a.closest('#result')
  q('#request .close').textContent=fromQuiz?'← Вернуться к подбору':'← Назад'
@@ -464,6 +470,7 @@ q('#request .close').onclick=e=>{
  history.replaceState(null,'',location.pathname+location.search)
  requestSource.focus({preventScroll:true})
  requestSource.scrollIntoView({block:'center',behavior:'instant'})
+ if(initial)direct()
 }
 function zoom(){
  const viewer=q('.viewer')
@@ -512,7 +519,7 @@ function show(n){
  q('#next').hidden=n===4
  q('#next').textContent=n===3?'Показать комплект':'Далее →'
  q('#result').hidden=n!==4
- q('#msg').textContent='';if(n!==4){answers={};offer(n===0?initial:'');q('#summary').hidden=true;q('#kit').textContent=''}
+ q('#msg').textContent='';if(n!==4){answers={};if(!initial)offer('');q('#summary').hidden=true;q('#kit').textContent=''}
 }
 show(0)
 syncModal()
@@ -554,7 +561,7 @@ wizard.onsubmit=e=>{
  else{
  answers=Object.fromEntries(new FormData(wizard))
  let {slug,parts,note}=pick(answers)
- show(4);offer(slug)
+ show(4);if(!initial)offer(slug)
  let title=slug?'Предварительный комплект':'Нужна проверка инженера'
  q('#result').innerHTML='<h2>'+title+'</h2><ul>'+[...note,...parts].map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(slug?'':'<p>Передадим ответы инженеру для оценки.</p>')+'<a class="btn" data-result-pdf href="#request">'+(slug?'Скачать типовое КП':'Обсудить с инженером')+'</a> <button class="soft" type="button" id="printkit">Распечатать подбор</button> <button class="soft" type="button" id="revise">Изменить ответы</button> <button class="soft" type="button" id="reset">Начать заново</button>'
  if(slug){
@@ -580,13 +587,33 @@ wizard.onsubmit=e=>{
  q('#printkit').onclick=()=>{document.querySelector('.vision').classList.add('printkit');window.print();document.querySelector('.vision').classList.remove('printkit')}
  q('#revise').onclick=()=>{show(3);topStep()}
  q('#reset').onclick=()=>{wizard.reset();if(initial)wizard.elements.task.value=initial;show(0);topStep()}
- q('#summary').hidden=false;q('#kit').textContent=[wizard.elements.detail.value.trim(),...note,...parts].filter(Boolean).join('\n')
+ q('#summary').hidden=!!initial;q('#kit').textContent=[wizard.elements.detail.value.trim(),...note,...parts].filter(Boolean).join('\n')
  track('quiz_complete')
  }
  topStep()
 }
 channel.onchange=()=>{q("#emailField").hidden=channel.selectedIndex!==2;q("#whenField").hidden=channel.selectedIndex!==1;lead.elements.when.disabled=channel.selectedIndex!==1;lead.elements.email.disabled=channel.selectedIndex!==2;lead.elements.email.required=channel.selectedIndex===2;q('#callback').textContent=[q('#callback').dataset.default||'Заказать звонок','Связаться в Telegram','Получить ответ по почте','Получить ответ в WhatsApp'][channel.selectedIndex];phoneInput.parentElement.firstChild.textContent=channel.selectedIndex===3?'Номер WhatsApp *':'Телефон для связи *'}
 channel.onchange()
+function direct(){
+  requestSource=null
+  selectedQuote=null
+  fromQuiz=false
+  q('#request .close').hidden=true
+  q('#custom-summary').textContent=''
+  offer(initial)
+  intent('system')
+  q('#request h2').textContent='Обсудить задачу с инженером'
+  q('#request h2 + p').textContent='Опишите, что нужно проверить. Подскажем, подойдёт ли '+catalog[initial][0]+', и оценим стоимость комплекта или внедрения.'
+  q('#questionField span').textContent='Ваша задача или вопрос'
+  q('#callback').dataset.default='Запросить консультацию'
+  channel.onchange()
+}
+if(initial){
+ direct()
+ window.addEventListener('hashchange',()=>{
+  if(location.hash!=='#request'&&requestSource)direct()
+ })
+}
 lead.onsubmit=async e=>{
  e.preventDefault();e.stopImmediatePropagation()
  if(busy)return
