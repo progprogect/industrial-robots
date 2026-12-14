@@ -441,6 +441,28 @@
 .vision #request .close[hidden]{display:none}
 @media (max-width:850px){.vision section.order-terms{grid-template-columns:1fr;gap:20px;padding:18px}
 }
+.vision #quiz .field-note{display:block;color:#445974;font-size:14px;font-weight:400;line-height:1.4;margin:4px 0 6px}
+.vision #quiz .result-tools{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0}
+.vision #quiz .result-tools button{flex:1 1 152px;margin:0;padding:12px 10px;font-size:15px;text-transform:none;letter-spacing:0;line-height:1.35;min-height:48px}
+.vision #quiz .result-tools button,.vision #quiz #prev,.vision #quiz .dismiss,.vision .item .subcta .btn.soft{background:#e8f0ff;color:#00327d}
+.vision #quiz .result-tools button:hover,.vision #quiz #prev:hover,.vision #quiz .dismiss:hover,.vision #lead #download:hover,.vision #lead #callback:hover,.vision .item .subcta .btn.soft:hover,.vision #quiz #result .btn:hover,.vision #quiz #next:hover{background:#00327d;color:#fff}
+.vision #lead #download:not([hidden])+#callback:hover{background:#00327d;color:white}
+.vision #lead #download:not([hidden]){margin-right:12px;margin-bottom:12px}
+.vision #lead textarea{resize:vertical;min-height:88px;line-height:1.5}
+.vision #lead textarea[rows="4"]{min-height:126px}
+.vision #request #summary{background:#f1f6fc;border:1px solid #d5e0ed;padding:16px;margin:16px 0 20px}
+.vision #summary h3{margin:0 0 12px;font-size:18px;font-weight:700}
+.vision #given{display:grid;grid-template-columns:32% minmax(0,1fr);margin:0;line-height:1.42;font-size:16px}
+.vision #given dt,.vision #given dd{padding-block:7px;margin:0;border-top:1px solid #d6e0ef;overflow-wrap:anywhere}
+.vision #given dt{color:#405672;padding-right:10px}
+.vision #given dd{font-weight:600;white-space:pre-wrap}
+.vision #summary summary{margin-top:8px;min-height:44px;padding-block:10px;font-weight:600;color:#00327d}
+@media (max-width:520px){.vision #quiz .result-tools{flex-direction:column}
+.vision #quiz .result-tools button{flex:auto}
+.vision #given{font-size:15px;grid-template-columns:39% minmax(0,1fr)}
+.vision #request #summary{padding:12px}
+.vision #lead #download:not([hidden]){margin-right:0}
+}
 
 html:has(.vision #quiz[open]){overflow:hidden}
 body:has(.vision)>a.fixed{display:none!important}
