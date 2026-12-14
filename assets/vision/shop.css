@@ -445,7 +445,7 @@ body:has(.vision)>a.fixed{display:none!important}
 .vision .subcta a{margin-right:4px}
 @media(max-width:760px){.vision article.item h1{font-size:26px;margin:10px 0}.vision .item .btn{width:100%}.vision .item p{margin:8px 0}}
 
-.vision{padding-top:112px;padding-bottom:110px}
+.vision{padding-top:0;padding-bottom:110px}
 .vision [hidden]{display:none!important}
 .vision h2{font-size:1.55em;font-weight:700;margin:22px 0 14px}
 .vision p{margin:14px 0}
@@ -460,7 +460,7 @@ body:has(.vision)>a.fixed{display:none!important}
 .vision .option{line-height:1.45}
 .vision .btn,.vision button{display:inline-flex;align-items:center;justify-content:center}
 .vision .faq summary{display:list-item}
-@media(max-width:760px){.vision{padding-top:90px}.vision h2{font-size:22px}}
+@media(max-width:760px){.vision h2{font-size:22px}}
 @media print{body:has(.vision.printkit)> :not(.vision),.vision.printkit>:not(#quiz){display:none!important}.vision{padding:0}}
 
 .vision{--inset:16px;max-width:none;padding-inline:var(--inset)}
@@ -468,14 +468,16 @@ body:has(.vision)>a.fixed{display:none!important}
 @media(min-width:768px){.vision{--inset:max(32px,calc((100% - 80rem) / 2 + 32px))}}
 @media(min-width:1536px){.vision{--inset:calc((100% - 86rem) / 2 + 32px)}}
 .vision{overflow-x:clip}
-.vision article.hero{position:relative;isolation:isolate;padding-inline:0;background-size:0 0}
+.vision article.hero{position:relative;isolation:isolate;margin-top:0;padding-inline:0;padding-top:8rem;background-size:0 0}
 .vision article.hero::before{content:"";position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;background:inherit;background-size:32px 32px,cover,cover}
 @media(max-width:760px){.vision article.hero::before{background-size:cover,cover}}
 .vision .tasks{padding-inline:0;background:transparent}
 .vision .option{padding-inline:0}
 .vision .option img{background:white}
 .vision .option:hover,.vision .option:focus-visible{background:#e8f0fc}
-.vision .back{padding:0}
+.vision .back{padding:112px 0 0}
+@media(max-width:760px){.vision .back{padding-top:100px}}
+@media(max-width:639px){.vision article.hero{padding-top:calc(7rem + env(safe-area-inset-top,0px))}}
 .vision .item h1{font-size:clamp(28px,3vw,44px)}
 .vision section.facts,.vision section.proof,.vision section.demo,.vision section.faq,.vision section.bundle{padding-inline:0;background:transparent}
 .vision .proof>p,.vision .bundle>p,.vision .scene p{max-width:72ch}
